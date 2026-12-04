@@ -16,10 +16,13 @@ export interface SolveResult {
 interface Node { s: Sim; d: number; parent: Node | null; act: Action | null }
 const POWERS = [0.3, 0.42, 0.54, 0.66, 0.78, 0.9, 1];
 
-function bfs(L: Level, start: Sim, goal: (s: Sim) => boolean, opts: { maxJumps: number; maxStates: number; aStep: number }) {
-  const waits = L.dynamic ? Array.from({ length: Math.ceil(Math.min(L.cycle, 3.2) / 0.25) }, (_, i) => i * 0.25) : [0];
+export function bfs(L: Level, start: Sim, goal: (s: Sim) => boolean, opts: { maxJumps: number; maxStates: number; aStep: number }) {
+  const ws = Number(process.env.WSTEP || 0.25);
+  const waits = L.dynamic ? Array.from({ length: Math.ceil(Math.min(L.cycle, 3.2) / ws) }, (_, i) => i * ws) : [0];
   const key = (s: Sim) => {
-    const tk = L.dynamic ? Math.round((s.t % L.cycle) / 0.25) : 0;
+    // KEYTIME=mover: only tell states apart by time while riding a platform (waits cover timing otherwise).
+    const useT = L.dynamic && (process.env.KEYTIME !== 'mover' || s.mover >= 0);
+    const tk = useT ? Math.round((s.t % L.cycle) / 0.25) : 0;
     return `${s.mover}|${Math.round(s.x / 12)}|${Math.round(s.y / 12)}|${s.got}|${tk}`;
   };
   const root: Node = { s: start, d: 0, parent: null, act: null };
@@ -55,7 +58,7 @@ function bfs(L: Level, start: Sim, goal: (s: Sim) => boolean, opts: { maxJumps: 
   return { node: null, states };
 }
 
-function route(nd: Node | null) {
+export function route(nd: Node | null) {
   const acts: Action[] = [];
   for (let x = nd; x && x.act; x = x.parent) acts.unshift(x.act);
   return acts;
@@ -75,7 +78,7 @@ function perms(n: number): number[][] {
 export function solve(def: LevelDef, o: { maxJumps?: number; maxStates?: number; angleStep?: number } = {}): SolveResult {
   const L = parseLevel(def);
   const all = (1 << L.glints.length) - 1;
-  const opts = { maxJumps: o.maxJumps ?? 14, maxStates: o.maxStates ?? Number(process.env.MAXS || 8000), aStep: (o.angleStep ?? 5) * Math.PI / 180 };
+  const opts = { maxJumps: o.maxJumps ?? 14, maxStates: o.maxStates ?? Number(process.env.MAXS || 8000), aStep: (o.angleStep ?? Number(process.env.ASTEP || 5)) * Math.PI / 180 };
   const s0 = newSim(L);
   let states = 0;
   const w = bfs(L, s0, s => s.mode === 'won', opts);

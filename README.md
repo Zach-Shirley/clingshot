@@ -32,7 +32,7 @@ Progress (stars, best launches, best time, glints) is saved in your browser. It 
 
 - TypeScript, Vite and the 2D canvas. No runtime dependencies.
 - A small deterministic physics engine (`src/engine.ts`): a circle against tiles, sticky and slick contacts, moving platforms and patrols on a fixed 120 Hz step.
-- Every level is checked by a solver (`tests/solver.ts`). It searches launches through the real game physics and saves a route that collects every glint and reaches the gate. `npm test` replays each saved route, so every level is proven beatable. `npm run solve -- 7` re-solves level 7.
+- Every level is checked by a solver (`tests/solver.ts`). It searches launches through the real game physics and saves a route that collects every glint and reaches the gate. `npm test` replays each saved route, so every level is proven beatable. `npm run solve -- 7` re-solves level 7 (tall levels use `scripts/solve-waypoints.ts`, which chains searches through waypoints), and `python scripts/pars.py` sets every par from the solver results.
 - The music and sound effects are synthesised in code with Web Audio. There are no audio files.
 
 ```

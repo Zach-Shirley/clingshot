@@ -136,7 +136,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 7 ─ glass
   lvl({
-    name: 'Glass Floor', hint: 'Glass is slippery: Kibo bounces off it. You can launch again once you stop sliding.',
+    name: 'Glass Floor', hint: 'Glass is slippery: Kibo bounces off it and slides along glass floors. You can launch again while sliding.',
     par: [4, 21],
     rows: [
       '',
@@ -361,7 +361,7 @@ export const LEVELS: LevelDef[] = [
   // 16 ─ orbiters
   lvl({
     name: 'Orbit', hint: 'Shades circle the gate. Slip in between them.',
-    par: [3, 14],
+    par: [3, 13],
     enemies: [
       { x: 15.5, y: 6.5, orbit: 3, period: 4.5 },
       { x: 15.5, y: 6.5, orbit: 3, period: 4.5, phase: 0.5 },
@@ -373,13 +373,13 @@ export const LEVELS: LevelDef[] = [
       '',
       '',
       '',
-      '.....*',
+      '',
       '...............G',
       '',
       '',
+      '.....*',
       '',
-      '.............#####',
-      '.........................*',
+      '.............#####.......*',
       '.....................#####',
       '..........*',
       '.S',
@@ -450,33 +450,31 @@ export const LEVELS: LevelDef[] = [
   // 20 ─ the crown of the spire
   lvl({
     name: 'Crown of the Spire', hint: 'The last climb. Everything you have learned, all at once.', h: 40,
-    par: [8, 34],
+    par: [13, 47],
     movers: [
       { x: 12, y: 33, w: 3, h: 1, dx: 9, dy: 0, period: 4.5 },
-      { x: 3, y: 20, w: 3, h: 1, dx: 0, dy: -7, period: 5 },
     ],
     enemies: [
-      { x: 20.5, y: 25.5, orbit: 2.5, period: 4 },
+      { x: 17, y: 25.5, orbit: 2, period: 4 },
       { x: 9, y: 14.5, dx: 11, period: 4.5 },
       { x: 15.5, y: 4.5, orbit: 5, period: 7 },
       { x: 15.5, y: 4.5, orbit: 5, period: 7, phase: 0.5 },
     ],
     rows: draw(30, 40, r => {
-      // zone A: the base
+      // the base: thorn floor, a glass pillar and a ferry to the ledge
       r(6, 39, 24, 1, '^'); r(2, 38, 1, 1, 'S');
       r(10, 30, 1, 9, '~');
       r(25, 31, 5, 3, '#');
-      // zone B
-      r(29, 24, 1, 5, '<');
-      r(0, 22, 13, 1, '~');
-      r(18, 27, 1, 1, '#'); r(8, 26, 1, 1, '#');
-      // zone C
+      // the middle: a stone post beside thorny wall, glass shelf on the left
+      r(22, 23, 1, 5, '#'); r(29, 25, 1, 3, '<');
+      r(0, 22, 13, 1, '~'); r(8, 26, 1, 1, '#');
+      // the upper hall: thorn-topped slab, the stone chimney on the right
       r(8, 18, 13, 1, '#'); r(8, 17, 13, 1, '^');
-      r(24, 12, 1, 9, '~');
-      // zone D: the crown
+      r(24, 12, 1, 9, '#');
+      // the crown, ringed by shades
       r(11, 1, 1, 6, '#'); r(19, 1, 1, 6, '#'); r(11, 7, 9, 1, '#');
       r(15, 4, 1, 1, 'G');
-      r(17, 35, 1, 1, '*'); r(22, 24, 1, 1, '*'); r(4, 9, 1, 1, '*');
+      r(19, 30, 1, 1, '*'); r(27, 20, 1, 1, '*'); r(15, 0, 1, 1, '*');
     }),
   }),
 ];

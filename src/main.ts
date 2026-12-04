@@ -122,7 +122,8 @@ function show(s: Screen) {
 }
 
 function refreshMenu() {
-  $('stars-total').textContent = `★ ${totalStars(save)}/${LEVELS.length * 3}`;
+  const gl = Object.values(save.best).reduce((a, b) => a + popcount(b.glints), 0);
+  $('stars-total').textContent = `★ ${totalStars(save)}/${LEVELS.length * 3} · ◆ ${gl}/${LEVELS.length * 3}`;
   const next = Math.min(unlockedCount(save), LEVELS.length) - 1;
   const anyCleared = Object.keys(save.best).length > 0;
   $('play').textContent = anyCleared ? `Continue · Level ${next + 1}` : 'Play';
@@ -214,9 +215,9 @@ function startLevel(i: number, quiet = false) {
   show('play');
   if (!quiet) {
     banner(`<small>Level ${i + 1}</small>${LEVELS[i].name}`);
-    const portrait = innerHeight > innerWidth * 1.1 && i === 0;
+    const portrait = innerHeight > innerWidth * 1.1;
     const hint = LEVELS[i].hint;
-    if (hint) setTimeout(() => { if (sim && !started && screen === 'play' && idx === i) showHint(hint + (portrait ? ' Turn sideways for a wider view.' : '')); }, 1300);
+    if (hint) setTimeout(() => { if (sim && !started && screen === 'play' && idx === i) showHint(hint + (portrait ? ' Tip: turn your phone sideways to see the whole level, or tap ⤢.' : '')); }, 1300);
   }
 }
 function restartLevel() { if (L) startLevel(idx, true); }
@@ -249,7 +250,7 @@ function finishLevel() {
     rule(true, 'Gate reached', '') +
     rule(sim.jumps <= def.parJumps, `Launches ${sim.jumps}`, `par ${def.parJumps}`) +
     rule(elapsed <= def.parTime, `Time ${elapsed.toFixed(1)}s`, `par ${def.parTime}s`) +
-    rule(sim.got === all, `◆ Glints ${popcount(sim.got)}/${L.glints.length}`, sim.got === all ? 'all found!' : '', true) +
+    rule(sim.got === all, `◆ Glints ${popcount(sim.got)}/${L.glints.length}`, sim.got === all ? 'perfect clear!' : '', true) +
     (stars > prev && prev > 0 ? rule(true, 'New best', `${'★'.repeat(stars)}`, true) : '');
   $('end-primary').textContent = last ? 'Back to levels' : 'Next level';
   shareText = `I cleared level ${idx + 1} (${def.name}) of Sticky Jump Ninja with ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)} in ${sim.jumps} launches and ${elapsed.toFixed(1)}s. Can you beat it?`;
@@ -302,7 +303,7 @@ function handleEvents() {
     else if (ev === 'bounce') sfx('bounce');
     else if (ev === 'land-slick') sfx('bounce');
     else if (ev === 'glint') { sfx('glint'); R.onGlint(sim.x, sim.y); }
-    else if (ev === 'die') { sfx('die'); R.onDie(sim); }
+    else if (ev === 'die') { sfx('die'); R.onDie(sim); banner(sim.deathCause === 'fall' ? 'Oops! Fell in' : sim.deathCause === 'shade' ? 'Caught by a shade!' : 'Ouch, thorns!'); }
     else if (ev === 'win') { sfx('win'); R.onWin(sim.L); }
   }
   sim.events.length = 0;

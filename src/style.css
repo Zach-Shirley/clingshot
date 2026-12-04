@@ -111,7 +111,7 @@ html, body { margin: 0; height: 100%; background: #0a0309; overflow: hidden; tou
   .pill.lvl span { display: none; }
   .pill em { display: none; }
   .pill { padding: 0 10px; height: 36px; }
-  .btn-ico { width: 38px; height: 38px; }
+  .btn-ico { width: 44px; height: 44px; }
   .gems { display: none; }
 }
 @media (max-width: 400px) {
@@ -119,7 +119,7 @@ html, body { margin: 0; height: 100%; background: #0a0309; overflow: hidden; tou
   .pill { padding: 0 8px; }
   .pill b { font-size: 15px; }
   .hud-btns { gap: 4px; }
-  .btn-ico { width: 36px; height: 36px; font-size: 15px; }
+  .btn-ico { width: 42px; height: 42px; font-size: 15px; }
 }
 @media (max-height: 520px) {
   .overlay { padding: 8px; }
@@ -134,3 +134,5 @@ html, body { margin: 0; height: 100%; background: #0a0309; overflow: hidden; tou
 }
 
 .chip.share { align-self: center; margin-top: 2px; font-size: 14px; }
+
+.chip, .btn.ghost { min-height: 44px; }

@@ -1,0 +1,78 @@
+{
+ "level": 20,
+ "name": "Crown of the Spire",
+ "minWin": null,
+ "minAll": 13,
+ "winTime": 12.216666666666613,
+ "suggest": [
+  13,
+  null
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.60766922526503,
+   "power": 1
+  },
+  {
+   "wait": 0.5,
+   "angle": 5.3407075111026465,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 5.235987755982987,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 4.60766922526503,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.398229715025711,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 5.026548245743668,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 3.246312408709454,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 3.246312408709454,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.188790204786392,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 1.675516081914556,
+   "power": 0.66
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.3
+  }
+ ]
+}

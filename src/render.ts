@@ -28,6 +28,7 @@ export class Renderer {
   private time = 0;
   private trail: { x: number; y: number }[][] = [];
   peek = false;
+  flash = 0;
   drag: { sx: number; sy: number; x: number; y: number } | null = null;
   introT = 0;
 
@@ -63,19 +64,20 @@ export class Renderer {
 
   fitScale() {
     const L = this.L!;
-    return Math.min(this.W / (L.W + 40), (this.H - 60) / (L.H + 40));
+    return Math.min(this.W / (L.W + 40), (this.H - 70) / (L.H + 40));
   }
   private viewScale(peek: boolean) {
     const fit = this.fitScale();
     if (peek) return fit;
     const m = Math.min(this.W, this.H);
-    const minS = m / (m < 600 ? 620 : 1000);
+    // phones: portrait shows ~860 units across (most of a level), landscape zooms in a little
+    const minS = this.H > this.W ? this.W / 860 : m / (m < 600 ? 620 : 1000);
     return Math.min(Math.max(fit, minS), 2.2);
   }
 
   private follow(sim: Sim, k: number, s: number) {
     const L = this.L!;
-    const vw = this.W / s, vh = (this.H - 50) / s;
+    const vw = this.W / s, vh = (this.H - 60) / s;
     let tx = sim.x + sim.vx * 0.18, ty = sim.y + sim.vy * 0.12;
     tx = vw >= L.W ? L.W / 2 : Math.max(vw / 2 - 20, Math.min(L.W - vw / 2 + 20, tx));
     ty = vh >= L.H ? L.H / 2 : Math.max(vh / 2 - 20, Math.min(L.H - vh / 2 + 20, ty));
@@ -229,7 +231,7 @@ export class Renderer {
     }
   }
   onDie(s: Sim) {
-    this.shake = 0.45;
+    this.shake = 0.45; this.flash = 0.5;
     this.burst(s.x, s.y, 34, '#0d0810', 380, 6, 900);
     this.burst(s.x, s.y, 18, '#ff3a52', 300, 3, 700, true);
   }
@@ -252,7 +254,7 @@ export class Renderer {
     const sh = this.shake > 0 ? this.shake * 14 : 0;
     this.shake = Math.max(0, this.shake - dt);
     const cx = this.W / 2 - this.cam.x * this.cam.s + (Math.random() - 0.5) * sh;
-    const cy = 25 + (this.H - 50) / 2 - this.cam.y * this.cam.s + (Math.random() - 0.5) * sh;
+    const cy = 54 + (this.H - 60) / 2 - this.cam.y * this.cam.s + (Math.random() - 0.5) * sh;
     this.drawMotes(g, dt, this.cam.x, this.cam.y);
 
     g.save();
@@ -282,6 +284,10 @@ export class Renderer {
       g.fillStyle = aim.power > 0.85 ? '#ffd166' : '#ff4d63'; g.shadowColor = g.fillStyle; g.shadowBlur = 12;
       g.beginPath(); g.arc(x, y, 9, 0, 6.28); g.fill();
       g.restore();
+    }
+    if (this.flash > 0) {
+      this.flash = Math.max(0, this.flash - dt);
+      g.fillStyle = `rgba(255, 30, 60, ${this.flash * 0.5})`; g.fillRect(0, 0, this.W, this.H);
     }
     this.drawVignette(g);
   }
