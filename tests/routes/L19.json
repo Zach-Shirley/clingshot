@@ -1,0 +1,48 @@
+{
+ "level": 19,
+ "name": "Gauntlet",
+ "minWin": null,
+ "minAll": 7,
+ "winTime": null,
+ "suggest": [
+  null,
+  null
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.1015237421866715,
+   "power": 0.78
+  },
+  {
+   "wait": 1.75,
+   "angle": 5.148721293383268,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.3
+  },
+  {
+   "wait": 0,
+   "angle": 5.410520681182417,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 4.974188368183835,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.42
+  }
+ ]
+}

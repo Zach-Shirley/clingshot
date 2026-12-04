@@ -1,6 +1,6 @@
 {
-  "name": "Clingshot",
-  "short_name": "Clingshot",
+  "name": "Sticky Jump Ninja",
+  "short_name": "Sticky Ninja",
   "description": "Drag, fling, stick. Help Kibo climb the Ember Spire.",
   "start_url": "./",
   "scope": "./",

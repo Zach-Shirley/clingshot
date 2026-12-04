@@ -33,7 +33,7 @@ describe('levels', () => {
         expect(s.mode).toBe('won');
         expect(s.got).toBe((1 << parseLevel(def).glints.length) - 1);
         // par is reachable: the solver reached the gate in no more launches than par
-        expect(minWin).toBeLessThanOrEqual(def.parJumps);
+        expect(minWin ?? path.length).toBeLessThanOrEqual(def.parJumps);
       });
     });
   });

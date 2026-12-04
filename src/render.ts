@@ -49,16 +49,16 @@ export class Renderer {
   }
 
   // ---------- level setup ----------
-  setLevel(L: Level, sim: Sim) {
+  setLevel(L: Level, sim: Sim, intro = true) {
     this.L = L;
     this.levelCv = this.prerender(L);
     this.parts = [];
     this.scarf = Array.from({ length: 7 }, () => ({ x: sim.x, y: sim.y }));
     this.trail = L.enemies.map(() => []);
-    this.introT = 1.3;
+    this.introT = intro ? 1.3 : 0;
     const v = this.viewScale(false);
-    this.cam = { x: L.W / 2, y: L.H / 2, s: this.fitScale() };
-    this.follow(sim, 1, v);
+    if (intro) this.cam = { x: L.W / 2, y: L.H / 2, s: this.fitScale() };
+    else this.follow(sim, 1, v);
   }
 
   fitScale() {

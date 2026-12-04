@@ -1,0 +1,47 @@
+{
+ "level": 15,
+ "name": "Sentry Gaps",
+ "minWin": 2,
+ "minAll": 7,
+ "suggest": [
+  3,
+  8
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.363323129985821,
+   "power": 0.66
+  },
+  {
+   "wait": 0,
+   "angle": 5.148721293383268,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 5.148721293383268,
+   "power": 0.54
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 5.061454830783552,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 4.014257279586955,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 3.2288591161895073,
+   "power": 1
+  }
+ ]
+}

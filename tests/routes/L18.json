@@ -1,0 +1,42 @@
+{
+ "level": 18,
+ "name": "Glass Garden",
+ "minWin": null,
+ "minAll": 6,
+ "suggest": [
+  null,
+  null
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.7996554429844025,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 4.537856055185253,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 5.323254218582701,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 0.08726646259971647,
+   "power": 0.66
+  },
+  {
+   "wait": 0,
+   "angle": 4.62512251778497,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 5.148721293383268,
+   "power": 0.78
+  }
+ ]
+}

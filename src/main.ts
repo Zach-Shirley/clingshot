@@ -178,7 +178,7 @@ let shareText = '';
 $('end-share').addEventListener('click', async () => {
   const shareUrl = location.href.split('#')[0];
   try {
-    if (navigator.share) { await navigator.share({ title: 'Clingshot', text: shareText, url: shareUrl }); return; }
+    if (navigator.share) { await navigator.share({ title: 'Sticky Jump Ninja', text: shareText, url: shareUrl }); return; }
     await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
     $('end-share').textContent = '✓ Copied to clipboard';
   } catch { /* share cancelled */ }
@@ -205,7 +205,7 @@ function startLevel(i: number, quiet = false) {
   sim = newSim(L);
   acc = 0; started = false; elapsed = 0; deadT = 0; wonT = 0;
   ptr.active = false; kb.shown = false; setPeek(false);
-  R.setLevel(L, sim);
+  R.setLevel(L, sim, !quiet);
   $('lvl-num').textContent = String(i + 1);
   $('lvl-name').textContent = LEVELS[i].name;
   $('par-j').textContent = `/ ${LEVELS[i].parJumps}`;
@@ -252,7 +252,7 @@ function finishLevel() {
     rule(sim.got === all, `◆ Glints ${popcount(sim.got)}/${L.glints.length}`, sim.got === all ? 'all found!' : '', true) +
     (stars > prev && prev > 0 ? rule(true, 'New best', `${'★'.repeat(stars)}`, true) : '');
   $('end-primary').textContent = last ? 'Back to levels' : 'Next level';
-  shareText = `I cleared level ${idx + 1} (${def.name}) of Clingshot with ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)} in ${sim.jumps} launches and ${elapsed.toFixed(1)}s. Can you beat it?`;
+  shareText = `I cleared level ${idx + 1} (${def.name}) of Sticky Jump Ninja with ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)} in ${sim.jumps} launches and ${elapsed.toFixed(1)}s. Can you beat it?`;
   $('end-share').textContent = '↗ Share my run';
   show('end');
 }

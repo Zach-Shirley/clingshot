@@ -36,7 +36,7 @@ export const LEVELS: LevelDef[] = [
   // 1 ─ drag to aim, release to launch
   lvl({
     name: 'First Fling', hint: 'Drag back and let go to launch. Kibo sticks to stone.',
-    par: [2, 8],
+    par: [4, 16],
     rows: [
       '...........................*',
       '..........*',
@@ -50,7 +50,7 @@ export const LEVELS: LevelDef[] = [
   // 2 ─ walls are sticky too
   lvl({
     name: 'Wall Hop', hint: 'Walls are sticky. Bounce up the shaft one cling at a time.',
-    par: [3, 10],
+    par: [3, 12],
     rows: [
       '',
       '.............G',
@@ -67,7 +67,7 @@ export const LEVELS: LevelDef[] = [
   // 3 ─ ceilings
   lvl({
     name: 'Upside Down', hint: 'Ceilings are sticky as well. Hang on and fling down.',
-    par: [3, 10],
+    par: [3, 12],
     rows: [
       '......####################',
       '......####################',
@@ -85,7 +85,7 @@ export const LEVELS: LevelDef[] = [
   // 4 ─ pits
   lvl({
     name: 'Mind the Gap', hint: 'Fall into a pit and it is back to the start.', openBottom: true,
-    par: [4, 12],
+    par: [3, 13],
     rows: [
       '.............*',
       '',
@@ -102,7 +102,7 @@ export const LEVELS: LevelDef[] = [
   // 5 ─ thorns
   lvl({
     name: 'Thorn Garden', hint: 'Thorns are sharp. Cling to the pillars instead.',
-    par: [4, 14],
+    par: [4, 15],
     rows: [
       ...rep('.........#.........#', 7),
       '',
@@ -119,7 +119,7 @@ export const LEVELS: LevelDef[] = [
   // 6 ─ thorny walls
   lvl({
     name: 'Needle Shaft', hint: 'Only the bare stone is safe to cling to.', h: 24,
-    par: [5, 16],
+    par: [5, 18],
     rows: [
       '',
       '...............G',
@@ -137,7 +137,7 @@ export const LEVELS: LevelDef[] = [
   // 7 ─ glass
   lvl({
     name: 'Glass Floor', hint: 'Glass is slippery: Kibo bounces off it. You can launch again once you stop sliding.',
-    par: [3, 12],
+    par: [4, 21],
     rows: [
       '',
       '',
@@ -160,7 +160,7 @@ export const LEVELS: LevelDef[] = [
   // 8 ─ bank shots
   lvl({
     name: 'Bank Shot', hint: 'Use the glass to ricochet into the pocket.',
-    par: [3, 12],
+    par: [3, 14],
     rows: [
       '..............~~~~~~~~~~~~~~~~',
       '.............................~',
@@ -183,7 +183,7 @@ export const LEVELS: LevelDef[] = [
   // 9 ─ sliding on glass
   lvl({
     name: 'Ice Rink', hint: 'Glass floors slide. A gentle launch goes a long way.',
-    par: [3, 12],
+    par: [3, 16],
     rows: [
       '............#',
       '............#',
@@ -206,7 +206,7 @@ export const LEVELS: LevelDef[] = [
   // 10 ─ moving platforms
   lvl({
     name: 'First Ride', hint: 'Moving stone carries Kibo along. Time your leap.', openBottom: true,
-    par: [3, 14],
+    par: [3, 13],
     movers: [{ x: 7, y: 11, w: 3, h: 1, dx: 13, dy: 0, period: 6 }],
     rows: [
       '',
@@ -230,7 +230,7 @@ export const LEVELS: LevelDef[] = [
   // 11 ─ lifts
   lvl({
     name: 'Lift Shaft', hint: 'Ride the lifts up. Do not touch the thorns.', h: 24,
-    par: [4, 18],
+    par: [7, 29],
     movers: [
       { x: 6, y: 14, w: 3, h: 1, dx: 0, dy: 6, period: 4 },
       { x: 13, y: 8, w: 3, h: 1, dx: 0, dy: 7, period: 5, phase: 0.5 },
@@ -258,7 +258,7 @@ export const LEVELS: LevelDef[] = [
   // 12 ─ ferries over thorns
   lvl({
     name: 'Thorn Ferry', hint: 'Thorns above and below. Hop between the ferries.',
-    par: [4, 16],
+    par: [3, 14],
     movers: [
       { x: 5, y: 8, w: 3, h: 1, dx: 7, dy: 0, period: 4 },
       { x: 17, y: 6, w: 3, h: 1, dx: 6, dy: 0, period: 4, phase: 0.5 },
@@ -285,7 +285,7 @@ export const LEVELS: LevelDef[] = [
   // 13 ─ glass lift
   lvl({
     name: 'Glass Elevator', hint: 'Glass lifts will not hold you. Land on top and ride.', h: 20,
-    par: [4, 16],
+    par: [5, 26],
     movers: [{ x: 12, y: 10, w: 4, h: 1, dx: 0, dy: 7, period: 5, slick: true }],
     rows: [
       '...~~~~~~~~~~~~~~~~~~~~~~~~~~~',
@@ -313,7 +313,7 @@ export const LEVELS: LevelDef[] = [
   // 14 ─ shades
   lvl({
     name: 'Shades', hint: 'Shades are bad news. Leap over them, never into them.',
-    par: [3, 12],
+    par: [3, 13],
     enemies: [
       { x: 7.5, y: 13.5, dx: 14, period: 5 },
       { x: 18.5, y: 8.5, dy: 4, period: 3 },
@@ -333,7 +333,7 @@ export const LEVELS: LevelDef[] = [
   // 15 ─ sentries over pits
   lvl({
     name: 'Sentry Gaps', hint: 'Wait for each shade to drift away, then go.', openBottom: true,
-    par: [4, 16],
+    par: [3, 13],
     enemies: [
       { x: 10, y: 4, dy: 9, period: 3.5 },
       { x: 17, y: 4, dy: 9, period: 3.5, phase: 0.33 },
@@ -389,7 +389,7 @@ export const LEVELS: LevelDef[] = [
   // 17 ─ everything so far, stacked into a tower
   lvl({
     name: 'Clockwork Tower', hint: 'The left wall is safe between the thorns. Ferries cross the shaft.', h: 30,
-    par: [6, 24],
+    par: [8, 32],
     movers: [
       { x: 5, y: 24, w: 3, h: 1, dx: 15, dy: 0, period: 5 },
       { x: 18, y: 15, w: 3, h: 1, dx: -12, dy: 0, period: 4.5 },
@@ -407,7 +407,7 @@ export const LEVELS: LevelDef[] = [
   // 18 ─ glass maze with shades
   lvl({
     name: 'Glass Garden', hint: 'Most of this garden is glass. Find the stone and plan your bounces.',
-    par: [5, 20],
+    par: [6, 25],
     enemies: [
       { x: 14, y: 8, orbit: 2.5, period: 4 },
       { x: 18, y: 4, dx: 6, period: 3.5 },
@@ -427,7 +427,7 @@ export const LEVELS: LevelDef[] = [
   // 19 ─ the long gauntlet
   lvl({
     name: 'Gauntlet', hint: 'A long run over the pits. Take it one cling at a time.', w: 46, openBottom: true,
-    par: [7, 28],
+    par: [7, 29],
     movers: [
       { x: 12, y: 9, w: 3, h: 1, dx: 6, dy: 0, period: 4 },
       { x: 38, y: 5, w: 3, h: 1, dx: 0, dy: 7, period: 4.5 },

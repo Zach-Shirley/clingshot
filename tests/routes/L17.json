@@ -1,0 +1,52 @@
+{
+ "level": 17,
+ "name": "Clockwork Tower",
+ "minWin": null,
+ "minAll": 8,
+ "suggest": [
+  null,
+  null
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.276056667386104,
+   "power": 0.66
+  },
+  {
+   "wait": 0.25,
+   "angle": 5.235987755982984,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.276056667386104,
+   "power": 1
+  },
+  {
+   "wait": 1.25,
+   "angle": 5.061454830783552,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 1.832595714594045,
+   "power": 0.54
+  },
+  {
+   "wait": 1.5,
+   "angle": 3.2288591161895073,
+   "power": 1
+  },
+  {
+   "wait": 2.75,
+   "angle": 2.6179938779914926,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 5.759586531581283,
+   "power": 0.9
+  }
+ ]
+}

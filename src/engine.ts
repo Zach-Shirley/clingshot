@@ -1,4 +1,4 @@
-// Clingshot simulation. Pure and deterministic: no DOM, no randomness. The game and the
+// Sticky Jump Ninja simulation. Pure and deterministic: no DOM, no randomness. The game and the
 // level solver (tests/solver.ts) run exactly this code with the same fixed time step.
 
 export const TILE = 40;

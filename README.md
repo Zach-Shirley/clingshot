@@ -1,10 +1,10 @@
-# Clingshot
+# Sticky Jump Ninja
 
-**Drag, fling, stick.** Help Kibo, a little ink sprite with a red scarf, climb the Ember Spire across 20 hand-made levels.
+**Drag, fling, stick.** Help Kibo, a little ink ninja with a red headband, climb the Ember Spire across 20 hand-made levels.
 
-Play it: **https://clingshot.vercel.app**
+Play it: **https://zach-shirley.github.io/clingshot/**
 
-![Clingshot](docs/screenshot.png)
+![Sticky Jump Ninja](docs/screenshot.png)
 
 ## How to play in 30 seconds
 
@@ -42,7 +42,7 @@ npm test
 npm run build    # BASE_PATH=/play/clingshot/ npm run build for a sub-path
 ```
 
-The build works at `/` or under any base path (`BASE_PATH` env or `vite build --base=/play/clingshot/`). The generated service worker uses scope-relative URLs.
+Pushes to `main` build and deploy to GitHub Pages (`.github/workflows/pages.yml`, base path `/clingshot/`). The build works at `/` or under any base path (`BASE_PATH` env or `vite build --base=/play/clingshot/`). The generated service worker uses scope-relative URLs.
 
 ## License
 
