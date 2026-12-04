@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clampAim, launch, newSim, parseLevel, settle, type LevelDef } from '../src/engine';
+import { clampAim, launch, newSim, parseLevel, settle, step, type LevelDef } from '../src/engine';
 import { load, record, starsFor, unlockedCount } from '../src/save';
 
 const room = (rows: string[], extra: Partial<LevelDef> = {}): LevelDef => ({ name: 't', map: rows, parJumps: 2, parTime: 10, ...extra });
@@ -48,6 +48,36 @@ describe('engine', () => {
     let bounced = false;
     for (let i = 0; i < 400 && s.mode === 'air'; i++) { settle(s, 1 / 120); if (s.events.includes('bounce')) bounced = true; }
     expect(bounced).toBe(true);
+  });
+});
+
+describe('warp rings', () => {
+  const WARP = room([
+    '##############',
+    '#............#',
+    '#....1....2..#',
+    '#............#',
+    '#............#',
+    '#.S........G.#',
+    '##############',
+  ]);
+  it('pairs rings and rejects a ring without a twin', () => {
+    const L = parseLevel(WARP);
+    expect(L.portals.map(p => p.pair)).toEqual([1, 0]);
+    expect(() => parseLevel(room(['#####', '#S1G#', '#####']))).toThrow();
+  });
+  it('moves Kibo to the twin ring, keeps the speed and does not bounce straight back', () => {
+    const L = parseLevel(WARP);
+    const s = newSim(L);
+    s.mode = 'air'; s.x = L.portals[0].x - 60; s.y = L.portals[0].y; s.vx = 500; s.vy = 0;
+    let warped = false;
+    for (let i = 0; i < 40 && !warped; i++) { step(s); warped = s.events.includes('warp'); s.events.length = 0; }
+    expect(warped).toBe(true);
+    expect(Math.abs(s.x - L.portals[1].x)).toBeLessThan(20);
+    expect(s.vx).toBeGreaterThan(400);
+    for (let i = 0; i < 30; i++) step(s);
+    expect(s.warps).toBe(1);
+    expect(s.x).toBeGreaterThan(L.portals[1].x);
   });
 });
 

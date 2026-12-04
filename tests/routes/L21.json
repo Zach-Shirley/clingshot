@@ -1,0 +1,43 @@
+{
+ "level": 21,
+ "name": "First Warp",
+ "minWin": 2,
+ "minAll": 6,
+ "winTime": 1.4583333333333306,
+ "suggest": [
+  3,
+  7
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.7996554429844025,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 4.712388980384686,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.3
+  },
+  {
+   "wait": 0,
+   "angle": 4.62512251778497,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 4.886921905584119,
+   "power": 1
+  }
+ ]
+}

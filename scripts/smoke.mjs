@@ -56,6 +56,30 @@ await pp.click('#play'); await pp.waitForTimeout(400);
 ok(await pp.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('#hud').getBoundingClientRect().right <= innerWidth), 'no sideways scroll at 375px (play)');
 await pp.screenshot({ path: 'logs/phone.png' });
 
+// world 2: play the first Rift level through its warp rings, then check the level select tabs
+const r21 = JSON.parse(fs.readFileSync('tests/routes/L21.json', 'utf8')).path;
+await page.evaluate(() => window.__cling.start(20));
+await page.waitForTimeout(300);
+let warped = 0;
+for (const a of r21) {
+  await page.waitForFunction(() => { const s = window.__cling.sim; return s && (s.mode === 'stuck' || s.mode === 'won' || (s.mode === 'slide' && s.vx === 0)); }, null, { timeout: 8000 });
+  if (await page.evaluate(() => window.__cling.sim.mode) === 'won') break;
+  await page.evaluate(([ang, p]) => window.__cling.launch(ang, p), [a.angle, a.power]);
+  for (let k = 0; k < 20; k++) { await page.waitForTimeout(50); warped = Math.max(warped, await page.evaluate(() => window.__cling.sim.warps)); }
+}
+await page.waitForSelector('#end:not([hidden])', { timeout: 8000 }).catch(() => {});
+ok(await page.isVisible('#end') && warped > 0, `Rift level 21 cleared through a warp ring (warps ${warped})`);
+await page.click('#end-levels'); await page.waitForTimeout(300);
+const tabs = await page.$$eval('.world-tab', els => els.map(e => e.textContent));
+const cards = await page.$$eval('#level-grid .level', els => els.length);
+const best21 = await page.$eval('#level-grid .level .bt', e => e.textContent);
+ok(tabs.length === 2 && tabs[1].includes('Rift') && cards === 10 && /⏱ \d/.test(best21), `level select opens on the Rift: 2 tabs, 10 cards, best time on level 21 (${tabs.length}, ${cards}, "${best21}")`);
+await pp.evaluate(() => { document.querySelector('#levels-btn')?.click(); });
+await pp.goto(url, { waitUntil: 'load' }); await pp.waitForTimeout(400);
+await pp.click('#levels-btn'); await pp.waitForTimeout(300);
+ok(await pp.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.world-tab')].every(t => t.getBoundingClientRect().right <= innerWidth)), 'no sideways scroll at 375px (level select)');
+await pp.screenshot({ path: 'logs/phone-levels.png' });
+
 // offline
 await page.waitForFunction(() => navigator.serviceWorker?.controller, null, { timeout: 10000 }).catch(() => {});
 await ctx.setOffline(true);

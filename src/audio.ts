@@ -1,5 +1,6 @@
 // All sound is synthesised with Web Audio: no audio files.
-// Music: an original, slow D-minor night theme: warm pad, pulsing bass, plucked arpeggio, soft drums.
+// Music: an original, slow D-minor night theme (the Spire) and a B-minor variation with glassy bells (the Rift):
+// warm pad, pulsing bass, plucked arpeggio, soft drums.
 
 let ctx: AudioContext | null = null;
 let master: GainNode, sfxBus: GainNode, musicBus: GainNode, verb: ConvolverNode, padFilter: BiquadFilterNode;
@@ -72,7 +73,7 @@ function pluck(bus: AudioNode, t: number, f: number, vol: number) {
   tone(bus, t, f * 2, vol * 0.3, 0.18, 'sine');
 }
 
-export type Sfx = 'launch' | 'stick' | 'bounce' | 'glint' | 'die' | 'win' | 'click' | 'aim' | 'star';
+export type Sfx = 'launch' | 'stick' | 'bounce' | 'glint' | 'die' | 'win' | 'click' | 'aim' | 'star' | 'warp';
 let glintStep = 0;
 export function sfx(kind: Sfx, amount = 1) {
   const c = ensure(); if (!c || !prefs.sfx) return;
@@ -106,6 +107,14 @@ export function sfx(kind: Sfx, amount = 1) {
     case 'star': pluck(sfxBus, t, mtof(84 + amount * 3), 0.1); break;
     case 'aim': tone(sfxBus, t, 600 + 500 * amount, 0.012, 0.04, 'sine'); break;
     case 'click': pluck(sfxBus, t, mtof(86), 0.05); break;
+    case 'warp':
+      // a rising shimmer that folds into a low thump
+      tone(sfxBus, t, 320, 0.07, 0.22, 'sine', 1900);
+      tone(sfxBus, t, 480, 0.04, 0.22, 'triangle', 2850);
+      noise(sfxBus, t, 0.06, 0.25, 900, 'bandpass', 6000);
+      tone(sfxBus, t + 0.16, 140, 0.12, 0.25, 'sine', 60);
+      pluck(sfxBus, t + 0.16, mtof(90), 0.04);
+      break;
   }
 }
 
@@ -116,12 +125,23 @@ const S16 = 60 / BPM / 4;
 // Dm – Bb – Gm – A (with a lift to F – C on the second pass)
 const CHORDS = [[50, 53, 57], [46, 50, 53], [43, 46, 50], [45, 49, 52], [50, 53, 57], [46, 50, 53], [41, 45, 48], [48, 52, 55]];
 const ARP = [0, 1, 2, 1, 0, 2, 1, 2, 0, 1, 2, 1, 2, 1, 0, 1];
+// The Rift: Bm – G – Em – F#, lifting to D – A on the second pass
+const CHORDS_RIFT = [[47, 50, 54], [43, 47, 50], [40, 43, 47], [42, 46, 49], [47, 50, 54], [43, 47, 50], [38, 42, 45], [45, 49, 52]];
+const ARP_RIFT = [0, 2, 1, 2, 0, 2, 1, 2, 0, 2, 1, 2, 1, 2, 0, 2];
+const LEAD_RIFT = [[78, -1, -1, -1, 76, -1, 74, -1], [74, -1, -1, -1, -1, -1, 71, 74], [71, -1, -1, -1, 74, -1, 73, -1], [73, -1, -1, -1, -1, -1, -1, -1],
+  [78, -1, 81, -1, 79, -1, 78, -1], [76, -1, -1, 74, 73, -1, -1, -1], [74, -1, 78, -1, 81, -1, 80, -1], [81, -1, -1, -1, -1, -1, -1, -1]];
+let world = 0, wantWorld = 0;
+/** Picks the theme for a world; it changes on the next phrase so the music never jumps mid-bar. */
+export function setWorldMusic(w: number) { wantWorld = w; }
 const LEAD = [[74, -1, -1, -1, 72, -1, 69, -1], [70, -1, -1, -1, -1, -1, 69, 70], [67, -1, -1, -1, 70, -1, 69, -1], [69, -1, -1, -1, -1, -1, -1, -1],
   [74, -1, 77, -1, 76, -1, 74, -1], [72, -1, -1, 70, 69, -1, -1, -1], [69, -1, 72, -1, 77, -1, 76, -1], [76, -1, -1, -1, -1, -1, -1, -1]];
 
 function scheduleStep(t: number, s: number) {
   const bar = Math.floor(s / 16) % 8, pos = s % 16;
-  const ch = CHORDS[bar];
+  if (pos === 0 && (bar === 0 || bar === 4)) world = wantWorld;
+  const rift = world === 1;
+  const ch = (rift ? CHORDS_RIFT : CHORDS)[bar];
+  const arp = rift ? ARP_RIFT : ARP, lead = rift ? LEAD_RIFT : LEAD;
   const section = Math.floor(s / 128) % 4; // intro, groove, groove + lead, breakdown
   const c = ctx!;
   if (pos === 0) {
@@ -133,14 +153,15 @@ function scheduleStep(t: number, s: number) {
     }
   }
   if (section !== 0 && pos % 2 === 0) tone(musicBus, t, mtof(ch[0] - 12), pos % 4 === 0 ? 0.11 : 0.06, S16 * 1.8, 'triangle');
-  if (section !== 3 || bar % 2 === 0) pluck(musicBus, t, mtof(ch[ARP[pos]] + 12), section === 0 ? 0.025 : 0.035);
+  if (section !== 3 || bar % 2 === 0) pluck(musicBus, t, mtof(ch[arp[pos]] + 12), section === 0 ? 0.025 : 0.035);
+  if (rift && pos % 8 === 4) tone(musicBus, t, mtof(ch[(pos / 4 + bar) % 3] + 36), 0.012, 1.4, 'sine', undefined, 0.01); // glass bells
   if (section === 1 || section === 2) {
     if (pos === 0 || pos === 10) tone(musicBus, t, 110, 0.16, 0.35, 'sine', 42); // low drum
     if (pos === 8) noise(musicBus, t, 0.05, 0.12, 1800); // soft snare-ish
     if (pos % 4 === 2) noise(musicBus, t, 0.015, 0.04, 7000, 'highpass');
   }
   if (section === 2 && pos % 2 === 0) {
-    const n = LEAD[bar][pos / 2];
+    const n = lead[bar][pos / 2];
     if (n > 0) { tone(musicBus, t, mtof(n), 0.035, S16 * 6, 'sine', undefined, 0.04); tone(musicBus, t, mtof(n + 12), 0.008, S16 * 4, 'triangle'); }
   }
 }

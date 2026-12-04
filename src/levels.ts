@@ -32,6 +32,11 @@ function draw(w: number, h: number, f: (rect: (x: number, y: number, rw: number,
   return g.map(r => r.join(''));
 }
 
+export const WORLDS = [
+  { name: 'The Ember Spire', start: 0, count: 20 },
+  { name: 'The Rift', start: 20, count: 10 },
+];
+
 export const LEVELS: LevelDef[] = [
   // 1 ─ drag to aim, release to launch
   lvl({
@@ -475,6 +480,113 @@ export const LEVELS: LevelDef[] = [
       r(11, 1, 1, 6, '#'); r(19, 1, 1, 6, '#'); r(11, 7, 9, 1, '#');
       r(15, 4, 1, 1, 'G');
       r(19, 30, 1, 1, '*'); r(27, 20, 1, 1, '*'); r(15, 0, 1, 1, '*');
+    }),
+  }),
+  // ───────────── World 2: The Rift ─ warp rings (1↔2, 3↔4) ─────────────
+  // 21 ─ meet the warp ring
+  lvl({
+    name: 'First Warp', hint: 'Fly into a warp ring and you pop out of its twin, just as fast.',
+    par: [3, 12],
+    rows: draw(30, 16, r => {
+      r(15, 0, 1, 16, '#');
+      r(2, 15, 1, 1, 'S'); r(8, 9, 1, 1, '1'); r(22, 9, 1, 1, '2'); r(27, 14, 1, 1, 'G');
+      r(4, 11, 1, 1, '*'); r(22, 5, 1, 1, '*'); r(20, 14, 1, 1, '*');
+    }),
+  }),
+  // 22 ─ rings lift you up
+  lvl({
+    name: 'Up and Over', hint: 'No way up? Then go through.',
+    par: [4, 15],
+    rows: draw(30, 16, r => {
+      r(0, 6, 30, 1, '#');
+      r(1, 15, 1, 1, 'S'); r(20, 11, 1, 1, '1'); r(4, 3, 1, 1, '2'); r(25, 4, 1, 1, 'G');
+      r(10, 10, 1, 1, '*'); r(12, 1, 1, 1, '*'); r(16, 4, 1, 1, '*');
+    }),
+  }),
+  // 23 ─ momentum carries through
+  lvl({
+    name: 'Keep Your Speed', hint: 'Dive in fast and you come out fast. Use it to clear the thorns.',
+    par: [4, 15],
+    rows: draw(30, 16, r => {
+      r(4, 15, 22, 1, '^'); r(4, 0, 22, 1, 'v');
+      r(1, 15, 1, 1, 'S'); r(7, 12, 1, 1, '1'); r(3, 3, 1, 1, '2'); r(28, 14, 1, 1, 'G');
+      r(14, 6, 1, 1, '*'); r(22, 9, 1, 1, '*'); r(1, 8, 1, 1, '*');
+    }),
+  }),
+  // 24 ─ two pairs
+  lvl({
+    name: 'Two Pairs', hint: 'Teal rings go together, and so do violet ones.',
+    par: [3, 13],
+    rows: draw(30, 16, r => {
+      r(10, 0, 1, 16, '#'); r(20, 0, 1, 16, '#');
+      r(2, 15, 1, 1, 'S'); r(6, 8, 1, 1, '1'); r(13, 12, 1, 1, '2'); r(17, 6, 1, 1, '3'); r(24, 10, 1, 1, '4'); r(27, 14, 1, 1, 'G');
+      r(3, 4, 1, 1, '*'); r(15, 3, 1, 1, '*'); r(25, 4, 1, 1, '*');
+    }),
+  }),
+  // 25 ─ glass and rings
+  lvl({
+    name: 'Glass Rift', hint: 'Bank off the glass to line up with the ring.',
+    par: [3, 12],
+    rows: draw(30, 16, r => {
+      r(0, 15, 4, 1, '#'); r(4, 15, 26, 1, '~'); r(0, 0, 30, 1, '~'); r(14, 4, 1, 11, '~');
+      r(20, 7, 10, 1, '#'); r(20, 7, 1, 9, '#');
+      r(1, 14, 1, 1, 'S'); r(9, 3, 1, 1, '1'); r(24, 10, 1, 1, '2'); r(26, 13, 1, 1, 'G');
+      r(6, 12, 1, 1, '*'); r(17, 3, 1, 1, '*'); r(28, 12, 1, 1, '*');
+    }),
+  }),
+  // 26 ─ ride to the ring
+  lvl({
+    name: 'Ring Ferry', hint: 'Ride the ferry, then leap for the ring.', openBottom: true,
+    par: [3, 12],
+    movers: [{ x: 6, y: 11, w: 3, h: 1, dx: 8, dy: 0, period: 5 }],
+    rows: draw(30, 16, r => {
+      r(0, 13, 4, 3, '#'); r(25, 13, 5, 3, '#');
+      r(1, 12, 1, 1, 'S'); r(17, 5, 1, 1, '1'); r(27, 6, 1, 1, '2'); r(27, 12, 1, 1, 'G');
+      r(10, 8, 1, 1, '*'); r(17, 9, 1, 1, '*'); r(23, 3, 1, 1, '*');
+    }),
+  }),
+  // 27 ─ a shade guards the exit
+  lvl({
+    name: 'Shade Warp', hint: 'A shade drifts past the exit ring. Wait for it to pass.',
+    par: [2, 10],
+    enemies: [{ x: 22, y: 1, dy: 10, period: 3 }],
+    rows: draw(30, 16, r => {
+      r(15, 0, 1, 16, '#'); r(16, 15, 10, 1, '^');
+      r(2, 15, 1, 1, 'S'); r(6, 10, 1, 1, '1'); r(19, 4, 1, 1, '2'); r(27, 14, 1, 1, 'G');
+      r(4, 6, 1, 1, '*'); r(24, 8, 1, 1, '*'); r(18, 1, 1, 1, '*');
+    }),
+  }),
+  // 28 ─ ring loops
+  lvl({
+    name: 'Loop de Loop', hint: 'Out of one ring and straight into the next.',
+    par: [2, 10],
+    rows: draw(30, 16, r => {
+      r(10, 0, 1, 16, '#'); r(20, 0, 1, 16, '#'); r(11, 15, 9, 1, '^');
+      r(2, 15, 1, 1, 'S'); r(5, 12, 1, 1, '1'); r(15, 2, 1, 1, '2'); r(15, 8, 1, 1, '3'); r(25, 3, 1, 1, '4'); r(25, 14, 1, 1, 'G');
+      r(3, 4, 1, 1, '*'); r(17, 12, 1, 1, '*'); r(27, 8, 1, 1, '*');
+    }),
+  }),
+  // 29 ─ thorny corridors
+  lvl({
+    name: 'Thorn Maze', hint: 'Three floors, two ring pairs, lots of thorns.',
+    par: [4, 16],
+    rows: draw(30, 16, r => {
+      r(4, 10, 26, 1, '#'); r(4, 9, 11, 1, '^');
+      r(0, 5, 24, 1, '#'); r(0, 6, 11, 1, 'v');
+      r(1, 15, 1, 1, 'S'); r(27, 13, 1, 1, '1'); r(27, 7, 1, 1, '2'); r(2, 8, 1, 1, '3'); r(27, 2, 1, 1, '4'); r(2, 2, 1, 1, 'G');
+      r(14, 13, 1, 1, '*'); r(18, 7, 1, 1, '*'); r(14, 2, 1, 1, '*');
+    }),
+  }),
+  // 30 ─ the heart of the rift
+  lvl({
+    name: 'Rift Heart', hint: 'The last rift. Rings, glass, thorns and a shade, all together.', h: 24,
+    par: [4, 18],
+    enemies: [{ x: 22, y: 6, orbit: 2.5, period: 4 }],
+    rows: draw(30, 24, r => {
+      r(5, 23, 25, 1, '^'); r(9, 16, 1, 7, '~');
+      r(17, 12, 6, 1, '#'); r(23, 4, 7, 1, '~'); r(8, 0, 10, 1, 'v');
+      r(2, 23, 1, 1, 'S'); r(6, 18, 1, 1, '1'); r(20, 9, 1, 1, '2'); r(26, 16, 1, 1, '3'); r(4, 3, 1, 1, '4'); r(26, 2, 1, 1, 'G');
+      r(3, 13, 1, 1, '*'); r(20, 15, 1, 1, '*'); r(14, 3, 1, 1, '*');
     }),
   }),
 ];

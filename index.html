@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#0a0309" />
-    <meta name="description" content="Sticky Jump Ninja: drag, fling and stick. Help Kibo the ink sprite climb the Ember Spire across 20 hand-made levels." />
+    <meta name="description" content="Sticky Jump Ninja: drag, fling and stick. Help Kibo the ink sprite climb the Ember Spire and cross the Rift across 30 hand-made levels." />
     <meta property="og:title" content="Sticky Jump Ninja" />
-    <meta property="og:description" content="Drag, fling, stick. 20 levels up the Ember Spire." />
+    <meta property="og:description" content="Drag, fling, stick. 30 levels up the Ember Spire and across the Rift." />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -49,7 +49,8 @@
 
     <section class="overlay" id="levels" hidden>
       <div class="panel wide">
-        <div class="panel-head"><button class="btn ghost" id="levels-back" type="button">← Back</button><h2>The Ember Spire</h2></div>
+        <div class="panel-head"><button class="btn ghost" id="levels-back" type="button">← Back</button><h2>Choose a level</h2></div>
+        <div class="world-tabs" id="world-tabs" role="tablist" aria-label="Worlds"></div>
         <p class="tag small">★ clear the level · ★ launches at or under par · ★ time at or under par. Find all 3 ◆ glints in a level for a perfect clear.</p>
         <div class="level-grid" id="level-grid"></div>
       </div>
@@ -63,6 +64,7 @@
           <li>Keyboard: <b>← →</b> aim, <b>↑ ↓</b> power, <b>Space</b> launch.</li>
           <li>Kibo <b>sticks</b> to stone: floors, walls and ceilings. From there, launch again.</li>
           <li><b>Glass</b> is slippery. Kibo bounces off it and slides along glass floors.</li>
+          <li>In the Rift, fly into a <b>warp ring</b> and you pop out of its twin (same colour), just as fast.</li>
           <li>Keep away from <b>thorns</b>, pits and <b>shades</b>. A touch sends you back to the start.</li>
           <li>Reach the glowing <b>gate</b>. Fewer launches and a faster time earn more stars.</li>
           <li><b>Z</b> or ⤢ zooms out to look around. <b>R</b> restarts, <b>Esc</b> pauses.</li>

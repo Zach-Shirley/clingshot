@@ -136,3 +136,21 @@ html, body { margin: 0; height: 100%; background: #0a0309; overflow: hidden; tou
 .chip.share { align-self: center; margin-top: 2px; font-size: 14px; }
 
 .chip, .btn.ghost { min-height: 44px; }
+
+/* World tabs on the level select */
+.world-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0 14px; }
+.world-tab { font: inherit; color: var(--ink); cursor: pointer; min-height: 56px; border-radius: 18px; padding: 10px 12px; text-align: left; display: flex; flex-direction: column; gap: 3px;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 120, 140, 0.16); transition: border-color 0.2s, background 0.2s; }
+.world-tab b { font-size: 15px; }
+.world-tab span { font-size: 12px; color: var(--muted); }
+.world-tab.on { background: linear-gradient(160deg, rgba(255, 61, 87, 0.22), rgba(255, 61, 87, 0.06)); border-color: rgba(255, 61, 87, 0.7); }
+.world-tab:nth-child(2).on { background: linear-gradient(160deg, rgba(150, 90, 255, 0.26), rgba(60, 220, 230, 0.08)); border-color: rgba(170, 120, 255, 0.8); }
+.world-tab:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+#levels[data-world="1"] .level { border-color: rgba(160, 120, 255, 0.2); }
+#levels[data-world="1"] .level b { color: #b48cff; }
+#levels[data-world="1"] .level:hover:not(:disabled) { border-color: rgba(120, 230, 240, 0.65); }
+#levels[data-world="1"] .section-label { color: #9fe8ef; }
+.level .bt { display: flex; gap: 8px; justify-content: center; font-size: 11px; color: var(--muted); font-style: normal; }
+.level .bt .ok { color: #9ff0b8; }
+.level .bt.dim { opacity: 0.6; }
+@media (max-width: 420px) { .world-tab { padding: 8px 10px; } .world-tab b { font-size: 13px; } }

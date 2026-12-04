@@ -39,6 +39,9 @@ export interface Spike extends Rect { tx: number; ty: number; dir: SpikeDir }
 export interface Mover { bx: number; by: number; w: number; h: number; dx: number; dy: number; period: number; phase: number; slick: boolean }
 export interface Enemy { bx: number; by: number; dx: number; dy: number; orbit: number; period: number; phase: number }
 
+export interface Portal { x: number; y: number; pair: number }
+export const PORTAL_R = 18;
+
 export interface Level {
   def: LevelDef;
   cols: number; rows: number; W: number; H: number;
@@ -48,6 +51,7 @@ export interface Level {
   start: { x: number; y: number };
   goal: { x: number; y: number };
   glints: { x: number; y: number }[];
+  portals: Portal[]; // warp rings: 1↔2, 3↔4
   movers: Mover[];
   enemies: Enemy[];
   dynamic: boolean;
@@ -61,6 +65,7 @@ export function parseLevel(def: LevelDef): Level {
   const spikes: Spike[] = [];
   const spikeAt = new Map<number, Spike>();
   const glints: { x: number; y: number }[] = [];
+  const portalsRaw: { x: number; y: number; id: number }[] = [];
   let start = { x: TILE, y: TILE }, goal = { x: 2 * TILE, y: TILE };
   const dirs: Record<string, SpikeDir> = { '^': 'up', v: 'down', '<': 'left', '>': 'right' };
   for (let ty = 0; ty < rows; ty++) {
@@ -73,6 +78,7 @@ export function parseLevel(def: LevelDef): Level {
       else if (ch === 'S') start = { x: cx, y: cy };
       else if (ch === 'G') goal = { x: cx, y: cy };
       else if (ch === '*') glints.push({ x: cx, y: cy });
+      else if (ch >= '1' && ch <= '4') portalsRaw.push({ x: cx, y: cy, id: Number(ch) - 1 });
       else if (dirs[ch]) {
         const dir = dirs[ch], x = tx * TILE, y = ty * TILE, m = 7, d = 16;
         // Hitbox: the half of the tile the blades stand in, a little forgiving.
@@ -85,6 +91,9 @@ export function parseLevel(def: LevelDef): Level {
       }
     }
   }
+  portalsRaw.sort((a, b) => a.id - b.id);
+  const portals: Portal[] = portalsRaw.map(p => ({ x: p.x, y: p.y, pair: portalsRaw.findIndex(q => q.id === (p.id ^ 1)) }));
+  if (portals.some(p => p.pair < 0)) throw new Error(`${def.name}: warp ring without a partner`);
   const movers: Mover[] = (def.movers ?? []).map(m => ({
     bx: m.x * TILE, by: m.y * TILE, w: m.w * TILE, h: m.h * TILE, dx: m.dx * TILE, dy: m.dy * TILE,
     period: m.period, phase: m.phase ?? 0, slick: !!m.slick,
@@ -95,7 +104,7 @@ export function parseLevel(def: LevelDef): Level {
   }));
   const periods = [...movers.map(m => m.period), ...enemies.map(e => e.period)];
   return {
-    def, cols, rows, W: cols * TILE, H: rows * TILE, grid, spikes, spikeAt, start, goal, glints, movers, enemies,
+    def, cols, rows, W: cols * TILE, H: rows * TILE, grid, spikes, spikeAt, start, goal, glints, movers, enemies, portals,
     dynamic: periods.length > 0, cycle: periods.length ? Math.max(...periods) : 0,
   };
 }
@@ -116,7 +125,7 @@ export function enemyPos(e: Enemy, t: number) {
 }
 
 export type Mode = 'air' | 'slide' | 'stuck' | 'dead' | 'won';
-export type SimEvent = 'stick' | 'bounce' | 'glint' | 'die' | 'win' | 'land-slick';
+export type SimEvent = 'stick' | 'bounce' | 'glint' | 'die' | 'win' | 'land-slick' | 'warp';
 
 export interface Sim {
   L: Level;
@@ -127,6 +136,8 @@ export interface Sim {
   mover: number; ox: number; oy: number; // stuck to mover: index and offset
   slick: boolean; // resting on a slick surface
   got: number; // collected glints bitmask
+  warpLock: number; // exit ring Kibo must leave before rings work again (-1 none)
+  warps: number; // warps this flight (caps endless loops)
   jumps: number;
   airTime: number;
   events: SimEvent[];
@@ -136,7 +147,7 @@ export interface Sim {
 export function newSim(L: Level): Sim {
   const s: Sim = {
     L, t: 0, x: L.start.x, y: L.start.y, vx: 0, vy: 0, mode: 'air', nx: 0, ny: -1, mover: -1, ox: 0, oy: 0,
-    slick: false, got: 0, jumps: 0, airTime: 0, events: [], deathCause: '',
+    slick: false, got: 0, warpLock: -1, warps: 0, jumps: 0, airTime: 0, events: [], deathCause: '',
   };
   // Drop onto the start surface.
   for (let i = 0; i < 240 && s.mode === 'air'; i++) step(s);
@@ -173,7 +184,7 @@ export function launch(s: Sim, angle: number, power: number) {
   const { dx, dy } = clampAim(s, angle);
   s.x += s.nx * 1.5; s.y += s.ny * 1.5;
   s.vx = dx * p * VMAX; s.vy = dy * p * VMAX;
-  s.mode = 'air'; s.mover = -1; s.slick = false; s.airTime = 0;
+  s.mode = 'air'; s.mover = -1; s.slick = false; s.airTime = 0; s.warps = 0;
   s.jumps++;
   return true;
 }
@@ -244,6 +255,24 @@ function hazards(s: Sim): boolean {
     const p = enemyPos(e, s.t);
     const rr = ENEMY_R + R - 4;
     if ((p.x - s.x) ** 2 + (p.y - s.y) ** 2 < rr * rr) { die(s, 'shade'); return true; }
+  }
+  // Warp rings: touch one and pop out of its partner with the same velocity.
+  if (s.mode !== 'stuck') {
+    if (s.warpLock >= 0) {
+      const p = L.portals[s.warpLock];
+      if ((p.x - s.x) ** 2 + (p.y - s.y) ** 2 > (PORTAL_R + R + 2) ** 2) s.warpLock = -1;
+    }
+    for (let i = 0; i < L.portals.length; i++) {
+      if (i === s.warpLock) continue;
+      const p = L.portals[i];
+      if ((p.x - s.x) ** 2 + (p.y - s.y) ** 2 < (PORTAL_R + R - 6) ** 2 && s.warps < 12) {
+        const q = L.portals[p.pair];
+        s.x = q.x; s.y = q.y; s.warpLock = p.pair; s.warps++;
+        if (s.mode === 'slide') { s.mode = 'air'; s.mover = -1; }
+        s.events.push('warp');
+        break;
+      }
+    }
   }
   for (let i = 0; i < L.glints.length; i++) {
     if (s.got & (1 << i)) continue;
@@ -366,6 +395,7 @@ export function previewPath(s: Sim, angle: number, power: number, maxT = 0.85): 
     step(c);
     if (++k % 4 === 0) pts.push({ x: c.x, y: c.y });
     if (c.events.includes('bounce')) break;
+    if (c.events.includes('warp')) break; // the last dot shows where Kibo pops out
   }
   pts.push({ x: c.x, y: c.y });
   return pts;

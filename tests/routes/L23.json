@@ -1,0 +1,48 @@
+{
+ "level": 23,
+ "name": "Keep Your Speed",
+ "minWin": 3,
+ "minAll": 7,
+ "winTime": 2.3583333333333276,
+ "suggest": [
+  4,
+  10
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.712388980384686,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.54
+  },
+  {
+   "wait": 0,
+   "angle": 5.58505360638185,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.886921905584119,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 3.7524578917878055,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 5.58505360638185,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.7996554429844025,
+   "power": 0.66
+  }
+ ]
+}

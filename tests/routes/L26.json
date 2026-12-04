@@ -1,0 +1,33 @@
+{
+ "level": 26,
+ "name": "Ring Ferry",
+ "minWin": 2,
+ "minAll": 4,
+ "winTime": 1.7833333333333294,
+ "suggest": [
+  3,
+  7
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.974188368183835,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 3.577924966588373,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.974188368183835,
+   "power": 1
+  }
+ ]
+}

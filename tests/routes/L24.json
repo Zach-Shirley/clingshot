@@ -1,0 +1,53 @@
+{
+ "level": 24,
+ "name": "Two Pairs",
+ "minWin": 2,
+ "minAll": 8,
+ "winTime": 2.341666666666661,
+ "suggest": [
+  3,
+  8
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 3.7524578917878055,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 3.2288591161895073,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.42
+  },
+  {
+   "wait": 0,
+   "angle": 4.537856055185253,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 3.2288591161895073,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.54
+  },
+  {
+   "wait": 0,
+   "angle": 4.537856055185253,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.886921905584119,
+   "power": 1
+  }
+ ]
+}

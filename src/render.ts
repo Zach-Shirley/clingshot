@@ -4,7 +4,21 @@ import { K, R, TILE, ENEMY_R, enemyPos, moverPos, type Level, type Sim } from '.
 interface Particle { x: number; y: number; vx: number; vy: number; life: number; max: number; size: number; color: string; grav: number; glow?: boolean }
 export interface Aim { pts: { x: number; y: number }[]; power: number; angle: number }
 
-const PRE = 1.5; // static level pre-render resolution (pixels per world unit)
+const PRE = 1.5;
+
+interface Theme { sky: [string, string, string]; halo: string; moon: [string, string, string]; fog: string; room: string; skyline: [string, string]; mote: (z: number, a: number) => string; crack: boolean; rim: string; rimGlow: string; stone: [string, string] }
+const THEMES: Theme[] = [
+  { // World 1: the Ember Spire under a blood moon
+    sky: ['#0a0309', '#1a0610', '#2a0812'], halo: 'rgba(255, 70, 70, 0.28)', moon: ['#ffd2c2', '#ff7a6a', '#b52a3a'],
+    fog: 'rgba(255, 50, 70, 0.10)', room: 'rgba(120, 20, 40, 0.30)', skyline: ['#1a0a12', '#12060c'],
+    mote: (z, a) => `rgba(255, ${120 + z * 80}, 90, ${a})`, crack: false, rim: '255, 92, 110', rimGlow: '#ff2d4a', stone: ['#3b2129', '#22121a'],
+  },
+  { // World 2: the Rift, a violet sky split by a glowing tear
+    sky: ['#05030c', '#110826', '#1d0a30'], halo: 'rgba(160, 90, 255, 0.30)', moon: ['#f3e6ff', '#b07bff', '#3b1a7a'],
+    fog: 'rgba(120, 80, 255, 0.12)', room: 'rgba(70, 30, 130, 0.32)', skyline: ['#140a26', '#0b0618'],
+    mote: (z, a) => `rgba(${110 + z * 60}, ${220 - z * 40}, 255, ${a})`, crack: true, rim: '178, 128, 255', rimGlow: '#7a3dff', stone: ['#2a2140', '#150f24'],
+  },
+]; // static level pre-render resolution (pixels per world unit)
 
 function rng(seed: number) {
   let s = seed >>> 0 || 1;
@@ -19,6 +33,8 @@ export class Renderer {
   private L: Level | null = null;
   private levelCv: HTMLCanvasElement | null = null;
   private skyLayers: HTMLCanvasElement[] = [];
+  private skyCache: HTMLCanvasElement[][] = [];
+  private theme: Theme = THEMES[0];
   private vignette: HTMLCanvasElement | null = null;
   private parts: Particle[] = [];
   private motes: { x: number; y: number; z: number; s: number; p: number }[] = [];
@@ -38,7 +54,7 @@ export class Renderer {
     this.resize();
     const r = rng(7);
     for (let i = 0; i < 70; i++) this.motes.push({ x: r(), y: r(), z: 0.2 + r() * 0.8, s: 0.6 + r() * 1.8, p: r() * 6.28 });
-    this.skyLayers = [this.makeSkyline(11, 0.55, '#1a0a12', 260), this.makeSkyline(23, 0.8, '#12060c', 200)];
+    this.setWorld(0);
   }
 
   resize() {
@@ -50,6 +66,13 @@ export class Renderer {
   }
 
   // ---------- level setup ----------
+  setWorld(w: number) {
+    const i = Math.min(w, THEMES.length - 1);
+    this.theme = THEMES[i];
+    this.skyCache[i] ??= [this.makeSkyline(11 + i * 40, 0.55, this.theme.skyline[0], 260), this.makeSkyline(23 + i * 40, 0.8, this.theme.skyline[1], 200)];
+    this.skyLayers = this.skyCache[i];
+  }
+
   setLevel(L: Level, sim: Sim, intro = true) {
     this.L = L;
     this.levelCv = this.prerender(L);
@@ -123,7 +146,8 @@ export class Renderer {
     }
     g.fillStyle = 'rgba(6, 1, 4, 0.5)'; g.fillRect(0, 0, L.W, L.H);
     const stone = g.createLinearGradient(0, 0, 0, L.H);
-    stone.addColorStop(0, '#3b2129'); stone.addColorStop(1, '#22121a');
+    const T = this.theme;
+    stone.addColorStop(0, T.stone[0]); stone.addColorStop(1, T.stone[1]);
     const shape = (tx: number, ty: number, k: number, inset = 0) => {
       const x = tx * TILE + inset, y = ty * TILE + inset, s = TILE - inset * 2;
       const same = (dx: number, dy: number) => kind(tx + dx, ty + dy) === k || (kind(tx + dx, ty + dy) === -1 && k === K.Stick);
@@ -158,12 +182,12 @@ export class Renderer {
       };
       const lOpen = open(-1, 0), rOpen = open(1, 0), uOpen = open(0, -1), dOpen = open(0, 1);
       const inL = uOpen && lOpen ? rad : 0, inR = uOpen && rOpen ? rad : 0;
-      if (uOpen) edge(x + inL, y + 1.5, x + TILE - inR, y + 1.5, 'rgba(255, 92, 110, 0.85)', 3, 10);
-      if (lOpen) edge(x + 1.5, y + (uOpen ? rad : 0), x + 1.5, y + TILE - (dOpen ? rad : 0), 'rgba(255, 80, 100, 0.55)', 2.5, 6);
-      if (rOpen) edge(x + TILE - 1.5, y + (uOpen ? rad : 0), x + TILE - 1.5, y + TILE - (dOpen ? rad : 0), 'rgba(255, 80, 100, 0.55)', 2.5, 6);
+      if (uOpen) edge(x + inL, y + 1.5, x + TILE - inR, y + 1.5, `rgba(${T.rim}, 0.85)`, 3, 10);
+      if (lOpen) edge(x + 1.5, y + (uOpen ? rad : 0), x + 1.5, y + TILE - (dOpen ? rad : 0), `rgba(${T.rim}, 0.55)`, 2.5, 6);
+      if (rOpen) edge(x + TILE - 1.5, y + (uOpen ? rad : 0), x + TILE - 1.5, y + TILE - (dOpen ? rad : 0), `rgba(${T.rim}, 0.55)`, 2.5, 6);
       if (dOpen) edge(x + (lOpen ? rad : 0), y + TILE - 1.5, x + TILE - (rOpen ? rad : 0), y + TILE - 1.5, 'rgba(200, 50, 70, 0.45)', 2, 0);
-      if (uOpen && lOpen) { g.save(); g.strokeStyle = 'rgba(255, 92, 110, 0.7)'; g.lineWidth = 3; g.shadowColor = '#ff2d4a'; g.shadowBlur = 8; g.beginPath(); g.arc(x + rad, y + rad, rad - 1.5, Math.PI, Math.PI * 1.5); g.stroke(); g.restore(); }
-      if (uOpen && rOpen) { g.save(); g.strokeStyle = 'rgba(255, 92, 110, 0.7)'; g.lineWidth = 3; g.shadowColor = '#ff2d4a'; g.shadowBlur = 8; g.beginPath(); g.arc(x + TILE - rad, y + rad, rad - 1.5, Math.PI * 1.5, Math.PI * 2); g.stroke(); g.restore(); }
+      if (uOpen && lOpen) { g.save(); g.strokeStyle = `rgba(${T.rim}, 0.7)`; g.lineWidth = 3; g.shadowColor = T.rimGlow; g.shadowBlur = 8; g.beginPath(); g.arc(x + rad, y + rad, rad - 1.5, Math.PI, Math.PI * 1.5); g.stroke(); g.restore(); }
+      if (uOpen && rOpen) { g.save(); g.strokeStyle = `rgba(${T.rim}, 0.7)`; g.lineWidth = 3; g.shadowColor = T.rimGlow; g.shadowBlur = 8; g.beginPath(); g.arc(x + TILE - rad, y + rad, rad - 1.5, Math.PI * 1.5, Math.PI * 2); g.stroke(); g.restore(); }
     }
     // glass: merge into rectangles (greedy) and draw each as one rounded pane
     const used = new Uint8Array(L.cols * L.rows);
@@ -261,16 +285,23 @@ export class Renderer {
     g.translate(cx, cy); g.scale(this.cam.s, this.cam.s);
     // room glow behind the level
     const rg = g.createRadialGradient(L.W / 2, L.H * 0.4, 50, L.W / 2, L.H * 0.4, Math.max(L.W, L.H) * 0.8);
-    rg.addColorStop(0, 'rgba(120, 20, 40, 0.30)'); rg.addColorStop(1, 'rgba(20, 5, 12, 0.0)');
+    rg.addColorStop(0, this.theme.room); rg.addColorStop(1, 'rgba(20, 5, 12, 0.0)');
     g.fillStyle = rg; g.fillRect(0, 0, L.W, L.H);
     g.drawImage(this.levelCv, 0, 0, L.W, L.H);
 
     const t = sim.t;
     this.drawMovers(g, L, t);
+    this.drawPortals(g, L);
     this.drawGoal(g, L);
     this.drawGlints(g, L, sim);
     this.drawEnemies(g, L, t, sim);
     if (aim) this.drawAim(g, sim, aim);
+    if (sim.mode === 'air' && Math.hypot(sim.vx, sim.vy) > 380) {
+      // flight trail: ink wisps and red sparks
+      const life = 0.35;
+      this.parts.push({ x: sim.x + (Math.random() - 0.5) * 6, y: sim.y + (Math.random() - 0.5) * 6, vx: -sim.vx * 0.05, vy: -sim.vy * 0.05, life, max: life, size: 5, color: 'rgba(20, 10, 22, 0.9)', grav: 0 });
+      if (Math.random() < 0.5) this.parts.push({ x: sim.x, y: sim.y, vx: (Math.random() - 0.5) * 60, vy: (Math.random() - 0.5) * 60, life: 0.3, max: 0.3, size: 1.8, color: '#ff5a6e', grav: 0, glow: true });
+    }
     this.drawParticles(g, dt);
     if (sim.mode !== 'dead') this.drawKibo(g, sim, dt, aim);
     g.restore();
@@ -295,16 +326,29 @@ export class Renderer {
   private drawSky(g: CanvasRenderingContext2D) {
     const { W, H } = this;
     const sky = g.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, '#0a0309'); sky.addColorStop(0.55, '#1a0610'); sky.addColorStop(1, '#2a0812');
+    const T = this.theme;
+    sky.addColorStop(0, T.sky[0]); sky.addColorStop(0.55, T.sky[1]); sky.addColorStop(1, T.sky[2]);
     g.fillStyle = sky; g.fillRect(0, 0, W, H);
     // blood moon
     const mx = W * 0.78 - this.cam.x * 0.02, my = H * 0.2 - this.cam.y * 0.02, mr = Math.min(W, H) * 0.11;
     const halo = g.createRadialGradient(mx, my, mr * 0.6, mx, my, mr * 4);
-    halo.addColorStop(0, 'rgba(255, 70, 70, 0.28)'); halo.addColorStop(1, 'rgba(255, 40, 60, 0)');
+    halo.addColorStop(0, T.halo); halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
     g.fillStyle = halo; g.fillRect(0, 0, W, H);
     const moon = g.createRadialGradient(mx - mr * 0.3, my - mr * 0.3, mr * 0.1, mx, my, mr);
-    moon.addColorStop(0, '#ffd2c2'); moon.addColorStop(0.6, '#ff7a6a'); moon.addColorStop(1, '#b52a3a');
+    moon.addColorStop(0, T.moon[0]); moon.addColorStop(0.6, T.moon[1]); moon.addColorStop(1, T.moon[2]);
     g.fillStyle = moon; g.beginPath(); g.arc(mx, my, mr, 0, 6.28); g.fill();
+    if (T.crack) {
+      // the rift: a jagged glowing tear across the moon
+      g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+      g.beginPath();
+      const pts = [[-0.95, -0.55], [-0.45, -0.2], [-0.6, 0.12], [0.08, 0.3], [-0.08, 0.55], [0.7, 0.8]];
+      pts.forEach(([px, py], k) => { const x = mx + px * mr, y = my + py * mr; k ? g.lineTo(x, y) : g.moveTo(x, y); });
+      const pulse = 0.75 + 0.25 * Math.sin(this.time * 2);
+      g.strokeStyle = `rgba(95, 240, 255, ${0.25 * pulse})`; g.lineWidth = 14; g.stroke();
+      g.strokeStyle = `rgba(150, 250, 255, ${0.55 * pulse})`; g.lineWidth = 6; g.stroke();
+      g.strokeStyle = '#f2feff'; g.lineWidth = 2; g.stroke();
+      g.restore();
+    }
     // parallax spires
     this.skyLayers.forEach((layer, i) => {
       const f = 0.05 + i * 0.07;
@@ -316,7 +360,7 @@ export class Renderer {
     });
     // low fog
     const fog = g.createLinearGradient(0, H * 0.6, 0, H);
-    fog.addColorStop(0, 'rgba(255, 50, 70, 0)'); fog.addColorStop(1, 'rgba(255, 50, 70, 0.10)');
+    fog.addColorStop(0, 'rgba(0, 0, 0, 0)'); fog.addColorStop(1, T.fog);
     g.fillStyle = fog; g.fillRect(0, H * 0.6, W, H * 0.4);
   }
 
@@ -327,7 +371,7 @@ export class Renderer {
       if (m.y < -0.05) m.y += 1.1;
       const x = ((m.x * W - camX * m.z * 0.15 + Math.sin(m.p * 0.7) * 12) % W + W) % W;
       const y = ((m.y * H - camY * m.z * 0.1) % H + H) % H;
-      g.fillStyle = `rgba(255, ${120 + m.z * 80}, 90, ${0.15 + 0.35 * m.z * (0.6 + 0.4 * Math.sin(m.p * 2))})`;
+      g.fillStyle = this.theme.mote(m.z, 0.15 + 0.35 * m.z * (0.6 + 0.4 * Math.sin(m.p * 2)));
       g.beginPath(); g.arc(x, y, m.s * m.z, 0, 6.28); g.fill();
     }
   }
@@ -374,6 +418,43 @@ export class Renderer {
       }
       g.restore();
     }
+  }
+
+  onWarp(L: Level, s: Sim) {
+    const exit = L.portals[s.warpLock], from = L.portals[exit.pair];
+    const col = exit.pair < 2 && s.warpLock < 2 ? '#5ff0e0' : '#c58bff';
+    this.burst(from.x, from.y, 18, col, 220, 2.5, 0, true);
+    this.burst(exit.x, exit.y, 22, col, 260, 2.5, 0, true);
+  }
+
+  private drawPortals(g: CanvasRenderingContext2D, L: Level) {
+    const t = this.time;
+    L.portals.forEach((p, i) => {
+      const teal = i < 2;
+      const c1 = teal ? '95, 240, 224' : '197, 139, 255';
+      g.save(); g.translate(p.x, p.y);
+      const glow = g.createRadialGradient(0, 0, 4, 0, 0, 52);
+      glow.addColorStop(0, `rgba(${c1}, 0.45)`); glow.addColorStop(1, `rgba(${c1}, 0)`);
+      g.fillStyle = glow; g.beginPath(); g.arc(0, 0, 52, 0, 6.28); g.fill();
+      // dark core with an inward spiral
+      const core = g.createRadialGradient(0, 0, 2, 0, 0, 18);
+      core.addColorStop(0, '#05020a'); core.addColorStop(0.75, '#140a26'); core.addColorStop(1, `rgba(${c1}, 0.6)`);
+      g.fillStyle = core; g.beginPath(); g.arc(0, 0, 18, 0, 6.28); g.fill();
+      g.lineCap = 'round'; g.shadowColor = `rgb(${c1})`; g.shadowBlur = 14;
+      const dir = i % 2 ? -1 : 1;
+      for (let k = 0; k < 3; k++) {
+        const a = t * 2.2 * dir + k * 2.094;
+        g.strokeStyle = `rgba(${c1}, 0.85)`; g.lineWidth = 2;
+        g.beginPath();
+        for (let u = 0; u <= 1.001; u += 0.1) { const rr = 4 + 13 * u, aa = a + u * 2.4 * dir; u ? g.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr) : g.moveTo(Math.cos(aa) * rr, Math.sin(aa) * rr); }
+        g.stroke();
+      }
+      g.strokeStyle = `rgb(${c1})`; g.lineWidth = 3.5;
+      g.beginPath(); g.arc(0, 0, 20 + Math.sin(t * 3 + i) * 1.2, 0, 6.28); g.stroke();
+      g.lineWidth = 2; g.setLineDash([3, 9]); g.lineDashOffset = -t * 30 * dir;
+      g.beginPath(); g.arc(0, 0, 27, 0, 6.28); g.stroke(); g.setLineDash([]);
+      g.restore();
+    });
   }
 
   private drawGoal(g: CanvasRenderingContext2D, L: Level) {

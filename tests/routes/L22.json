@@ -1,0 +1,43 @@
+{
+ "level": 22,
+ "name": "Up and Over",
+ "minWin": 3,
+ "minAll": 6,
+ "winTime": 2.316666666666661,
+ "suggest": [
+  4,
+  10
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 5.148721293383268,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.54
+  },
+  {
+   "wait": 0,
+   "angle": 5.410520681182417,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 3.9269908169872383,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.66
+  },
+  {
+   "wait": 0,
+   "angle": 5.4977871437821335,
+   "power": 1
+  }
+ ]
+}

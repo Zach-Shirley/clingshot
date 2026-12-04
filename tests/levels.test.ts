@@ -7,7 +7,7 @@ import { newSim, parseLevel } from '../src/engine';
 import { replay, type Action } from './solver';
 
 describe('levels', () => {
-  it('has 20 levels', () => expect(LEVELS.length).toBe(20));
+  it('has 30 levels in two worlds', () => expect(LEVELS.length).toBe(30));
   LEVELS.forEach((def, i) => {
     const n = i + 1;
     describe(`L${n} ${def.name}`, () => {

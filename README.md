@@ -1,6 +1,6 @@
 # Sticky Jump Ninja
 
-**Drag, fling, stick.** Help Kibo, a little ink ninja with a red headband, climb the Ember Spire across 20 hand-made levels.
+**Drag, fling, stick.** Help Kibo, a little ink ninja with a red headband, climb the Ember Spire, then cross the Rift: 30 hand-made levels in two worlds.
 
 Play it: **https://zach-shirley.github.io/clingshot/**
 
@@ -11,12 +11,15 @@ Play it: **https://zach-shirley.github.io/clingshot/**
 - **Drag back** anywhere and let go to launch Kibo, like a slingshot. A longer drag means more power, and the dotted arc shows where you'll go.
 - Kibo **sticks** to stone: floors, walls and ceilings. Chain launches to reach the glowing **gate**.
 - **Glass** doesn't stick. Kibo bounces off it and slides along glass floors.
+- In the Rift, **warp rings** come in pairs. Fly into one and you pop out of its twin (same colour) with the same speed and direction.
 - **Thorns**, pits and **shades** send you back to the start of the level.
 - Every level has 3 **glints** to collect and 3 **stars** to earn: one for clearing it, one for using no more launches than par, and one for beating the par time.
 
 Keyboard: **← →** aim, **↑ ↓** power, **Space** launch, **R** restart, **Z** look around, **Esc** pause.
 
-## The Spire
+## The worlds
+
+**World 1: The Ember Spire**, under a blood moon.
 
 | Chapter | Levels | New idea |
 |---|---|---|
@@ -26,14 +29,25 @@ Keyboard: **← →** aim, **↑ ↓** power, **Space** launch, **R** restart, *
 | The Shade Gardens | 14–16 | shades that patrol and orbit |
 | The Crown | 17–20 | everything at once |
 
+**World 2: The Rift**, a violet sky split by a glowing tear. It opens once you have cleared 16 Spire levels.
+
+| Chapter | Levels | New idea |
+|---|---|---|
+| First Rings | 21–23 | warp rings: through walls, keeping your speed |
+| Rings and Glass | 24–25 | two ring pairs, banking into rings |
+| Rings in Motion | 26–28 | rings with a ferry, a shade, ring loops |
+| The Heart | 29–30 | everything in the Rift at once |
+
+The level select shows each level's stars, best time and fewest launches (green when at or under par), with star totals for each world.
+
 Progress (stars, best launches, best time, glints) is saved in your browser. It installs as an app and plays offline.
 
 ## Built with
 
 - TypeScript, Vite and the 2D canvas. No runtime dependencies.
-- A small deterministic physics engine (`src/engine.ts`): a circle against tiles, sticky and slick contacts, moving platforms and patrols on a fixed 120 Hz step.
+- A small deterministic physics engine (`src/engine.ts`): a circle against tiles, sticky and slick contacts, warp rings, moving platforms and patrols on a fixed 120 Hz step.
 - Every level is checked by a solver (`tests/solver.ts`). It searches launches through the real game physics and saves a route that collects every glint and reaches the gate. `npm test` replays each saved route, so every level is proven beatable. `npm run solve -- 7` re-solves level 7 (tall levels use `scripts/solve-waypoints.ts`, which chains searches through waypoints), and `python scripts/pars.py` sets every par from the solver results.
-- The music and sound effects are synthesised in code with Web Audio. There are no audio files.
+- The music and sound effects are synthesised in code with Web Audio: one theme for each world, with no audio files.
 
 ```
 npm install
