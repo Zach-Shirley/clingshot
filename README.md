@@ -10,10 +10,10 @@ Play it: **https://zach-shirley.github.io/clingshot/**
 
 - **Drag back** anywhere and let go to launch Kibo, like a slingshot. A longer drag means more power, and the dotted arc shows where you'll go.
 - Kibo **sticks** to stone: floors, walls and ceilings. Chain launches to reach the glowing **gate**.
-- **Glass** doesn't stick. Kibo bounces off it and slides along glass floors.
+- **Ice** doesn't stick. Kibo bounces off it and slides along icy floors.
 - In the Rift, **warp rings** come in pairs. Fly into one and you pop out of its twin (same colour) with the same speed and direction.
-- **Thorns**, pits and **shades** send you back to the start of the level.
-- Every level has 3 **glints** to collect and 3 **stars** to earn: one for clearing it, one for using no more launches than par, and one for beating the par time.
+- **Spikes**, pits and **shades** send you back to the start of the level.
+- Every level has 3 **glints** (gold coins) to collect and 3 **stars** to earn: one for clearing it, one for using no more launches than par, and one for beating the par time.
 
 Keyboard: **← →** aim, **↑ ↓** power, **Space** launch, **R** restart, **Z** look around, **Esc** pause.
 
@@ -23,9 +23,9 @@ Keyboard: **← →** aim, **↑ ↓** power, **Space** launch, **R** restart, *
 
 | Chapter | Levels | New idea |
 |---|---|---|
-| The Lower Steps | 1–6 | launching, walls, ceilings, pits, thorns |
-| The Glass Halls | 7–9 | glass: bounces, bank shots, sliding |
-| The Clockworks | 10–13 | moving platforms, lifts, glass lifts |
+| The Lower Steps | 1–6 | launching, walls, ceilings, pits, spikes |
+| The Ice Halls | 7–9 | ice: bounces, bank shots, sliding |
+| The Clockworks | 10–13 | moving platforms, lifts, ice lifts |
 | The Shade Gardens | 14–16 | shades that patrol and orbit |
 | The Crown | 17–20 | everything at once |
 
@@ -34,13 +34,17 @@ Keyboard: **← →** aim, **↑ ↓** power, **Space** launch, **R** restart, *
 | Chapter | Levels | New idea |
 |---|---|---|
 | First Rings | 21–23 | warp rings: through walls, keeping your speed |
-| Rings and Glass | 24–25 | two ring pairs, banking into rings |
+| Rings and Ice | 24–25 | two ring pairs, banking into rings |
 | Rings in Motion | 26–28 | rings with a ferry, a shade, ring loops |
 | The Heart | 29–30 | everything in the Rift at once |
 
 The level select shows each level's stars, best time and fewest launches (green when at or under par), with star totals for each world.
 
 Progress (stars, best launches, best time, glints) is saved in your browser. It installs as an app and plays offline.
+
+## Look
+
+The art is an original ukiyo-e and ink-wash style, all drawn in code: washi-paper skies, sumi mountains with pagodas and pines, ink-stone blocks, ice, iron spikes, lacquered platforms, a torii gate at the end of every level and gold coins to collect. The Spire is set at dusk under a vermilion sun with drifting cherry petals. The Rift is set at night under a moon mended with gold, with waves and fireflies. Kibo crouches lower the harder you pull back.
 
 ## Built with
 

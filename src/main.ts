@@ -133,8 +133,8 @@ function refreshMenu() {
   $('sfx-btn').setAttribute('aria-pressed', String(p.sfx));
 }
 
-const CHAPTERS = [[0, 'The Lower Steps'], [6, 'The Glass Halls'], [9, 'The Clockworks'], [13, 'The Shade Gardens'], [16, 'The Crown'],
-  [20, 'First Rings'], [23, 'Rings and Glass'], [25, 'Rings in Motion'], [28, 'The Heart']] as const;
+const CHAPTERS = [[0, 'The Lower Steps'], [6, 'The Ice Halls'], [9, 'The Clockworks'], [13, 'The Shade Gardens'], [16, 'The Crown'],
+  [20, 'First Rings'], [23, 'Rings and Ice'], [25, 'Rings in Motion'], [28, 'The Heart']] as const;
 const RIFT_OPENS = 16; // world-1 clears that open the Rift, so one tough level never blocks the new world
 const worldOf = (i: number) => Math.max(0, WORLDS.findIndex(w => i >= w.start && i < w.start + w.count));
 const clearedIn = (w: number) => { let n = 0; for (let i = WORLDS[w].start; i < WORLDS[w].start + WORLDS[w].count; i++) if (save.best[i]) n++; return n; };
@@ -166,7 +166,7 @@ function buildLevelGrid() {
     let st = 0;
     for (let i = w.start; i < w.start + w.count; i++) st += save.best[i]?.stars ?? 0;
     const open = isUnlocked(w.start);
-    t.innerHTML = `<b>${open ? '' : '🔒 '}${w.name}</b><span>★ ${st}/${w.count * 3} · ${clearedIn(wi)}/${w.count} cleared</span>`;
+    t.innerHTML = `<b>${open ? '' : '🔒 '}${w.name}</b><span>${open ? `★ ${st}/${w.count * 3} · ${clearedIn(wi)}/${w.count} cleared` : lockReason(w.start)}</span>`;
     t.addEventListener('click', () => { sfx('click'); gridWorld = wi; buildLevelGrid(); });
     tabs.appendChild(t);
   });
@@ -299,7 +299,9 @@ function finishLevel() {
     rule(sim.got === all, `◆ Glints ${popcount(sim.got)}/${L.glints.length}`, sim.got === all ? 'perfect clear!' : '', true) +
     (stars > prev && prev > 0 ? rule(true, 'New best', `${'★'.repeat(stars)}`, true) : '') +
     (prevBest && res.time < prevBest.time ? rule(true, 'Best time', `${res.time.toFixed(1)}s`, true) : '') +
-    (opened ? rule(true, `${opened.name} is open!`, '', true) : '');
+    (opened ? rule(true, `${opened.name} is open!`, '', true) : '') +
+    (last ? (() => { let st = 0; for (let i = W.start; i < W.start + W.count; i++) st += save.best[i]?.stars ?? 0; return rule(true, `${W.name} complete`, `★ ${st}/${W.count * 3}`, true); })() : '');
+  if (last) { R.onWin(L); setTimeout(() => L && R.onWin(L), 350); }
   const hasNext = idx + 1 < LEVELS.length && isUnlocked(idx + 1);
   $('end-primary').textContent = hasNext ? (last ? `Enter ${WORLDS[w + 1].name}` : 'Next level') : 'Back to levels';
   shareText = `I cleared level ${idx + 1} (${def.name}) of Sticky Jump Ninja with ${'★'.repeat(stars)}${'☆'.repeat(3 - stars)} in ${sim.jumps} launches and ${elapsed.toFixed(1)}s. Can you beat it?`;
@@ -355,7 +357,7 @@ function handleEvents() {
     else if (ev === 'land-slick') sfx('bounce');
     else if (ev === 'warp') { sfx('warp'); R.onWarp(sim.L, sim); }
     else if (ev === 'glint') { sfx('glint'); R.onGlint(sim.x, sim.y); }
-    else if (ev === 'die') { sfx('die'); R.onDie(sim); banner(sim.deathCause === 'fall' ? 'Oops! Fell in' : sim.deathCause === 'shade' ? 'Caught by a shade!' : 'Ouch, thorns!'); }
+    else if (ev === 'die') { sfx('die'); R.onDie(sim); banner(sim.deathCause === 'fall' ? 'Oops! Fell in' : sim.deathCause === 'shade' ? 'Caught by a shade!' : 'Ouch, spikes!'); }
     else if (ev === 'win') { sfx('win'); R.onWin(sim.L); }
   }
   sim.events.length = 0;

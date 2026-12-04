@@ -106,7 +106,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 5 ─ thorns
   lvl({
-    name: 'Thorn Garden', hint: 'Thorns are sharp. Cling to the pillars instead.',
+    name: 'Spike Garden', hint: 'Spikes are sharp. Cling to the pillars instead.',
     par: [4, 15],
     rows: [
       ...rep('.........#.........#', 7),
@@ -141,7 +141,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 7 ─ glass
   lvl({
-    name: 'Glass Floor', hint: 'Glass is slippery: Kibo bounces off it and slides along glass floors. You can launch again while sliding.',
+    name: 'Thin Ice', hint: 'Ice is slippery: Kibo bounces off it and slides along icy floors. You can launch again while sliding.',
     par: [4, 21],
     rows: [
       '',
@@ -164,7 +164,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 8 ─ bank shots
   lvl({
-    name: 'Bank Shot', hint: 'Use the glass to ricochet into the pocket.',
+    name: 'Bank Shot', hint: 'Use the ice to ricochet into the pocket.',
     par: [3, 14],
     rows: [
       '..............~~~~~~~~~~~~~~~~',
@@ -187,7 +187,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 9 ─ sliding on glass
   lvl({
-    name: 'Ice Rink', hint: 'Glass floors slide. A gentle launch goes a long way.',
+    name: 'Ice Rink', hint: 'Icy floors slide. A gentle launch goes a long way.',
     par: [3, 16],
     rows: [
       '............#',
@@ -234,7 +234,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 11 ─ lifts
   lvl({
-    name: 'Lift Shaft', hint: 'Ride the lifts up. Do not touch the thorns.', h: 24,
+    name: 'Lift Shaft', hint: 'Ride the lifts up. Do not touch the spikes.', h: 24,
     par: [7, 29],
     movers: [
       { x: 6, y: 14, w: 3, h: 1, dx: 0, dy: 6, period: 4 },
@@ -262,7 +262,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 12 ─ ferries over thorns
   lvl({
-    name: 'Thorn Ferry', hint: 'Thorns above and below. Hop between the ferries.',
+    name: 'Spike Ferry', hint: 'Spikes above and below. Hop between the ferries.',
     par: [3, 14],
     movers: [
       { x: 5, y: 8, w: 3, h: 1, dx: 7, dy: 0, period: 4 },
@@ -289,7 +289,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 13 ─ glass lift
   lvl({
-    name: 'Glass Elevator', hint: 'Glass lifts will not hold you. Land on top and ride.', h: 20,
+    name: 'Ice Lift', hint: 'Ice lifts will not hold you. Land on top and ride.', h: 20,
     par: [5, 26],
     movers: [{ x: 12, y: 10, w: 4, h: 1, dx: 0, dy: 7, period: 5, slick: true }],
     rows: [
@@ -393,7 +393,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 17 ─ everything so far, stacked into a tower
   lvl({
-    name: 'Clockwork Tower', hint: 'The left wall is safe between the thorns. Ferries cross the shaft.', h: 30,
+    name: 'Clockwork Tower', hint: 'The left wall is safe between the spikes. Ferries cross the shaft.', h: 30,
     par: [8, 32],
     movers: [
       { x: 5, y: 24, w: 3, h: 1, dx: 15, dy: 0, period: 5 },
@@ -411,7 +411,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 18 ─ glass maze with shades
   lvl({
-    name: 'Glass Garden', hint: 'Most of this garden is glass. Find the stone and plan your bounces.',
+    name: 'Frost Garden', hint: 'Most of this garden is ice. Find the stone and plan your bounces.',
     par: [6, 25],
     enemies: [
       { x: 14, y: 8, orbit: 2.5, period: 4 },
@@ -505,7 +505,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 23 ─ momentum carries through
   lvl({
-    name: 'Keep Your Speed', hint: 'Dive in fast and you come out fast. Use it to clear the thorns.',
+    name: 'Keep Your Speed', hint: 'Dive in fast and you come out fast. Use it to clear the spikes.',
     par: [4, 15],
     rows: draw(30, 16, r => {
       r(4, 15, 22, 1, '^'); r(4, 0, 22, 1, 'v');
@@ -525,7 +525,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 25 ─ glass and rings
   lvl({
-    name: 'Glass Rift', hint: 'Bank off the glass to line up with the ring.',
+    name: 'Frozen Rift', hint: 'Bank off the ice to line up with the ring.',
     par: [3, 12],
     rows: draw(30, 16, r => {
       r(0, 15, 4, 1, '#'); r(4, 15, 26, 1, '~'); r(0, 0, 30, 1, '~'); r(14, 4, 1, 11, '~');
@@ -568,7 +568,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 29 ─ thorny corridors
   lvl({
-    name: 'Thorn Maze', hint: 'Three floors, two ring pairs, lots of thorns.',
+    name: 'Spike Maze', hint: 'Three floors, two ring pairs, lots of spikes.',
     par: [4, 16],
     rows: draw(30, 16, r => {
       r(4, 10, 26, 1, '#'); r(4, 9, 11, 1, '^');
@@ -579,7 +579,7 @@ export const LEVELS: LevelDef[] = [
   }),
   // 30 ─ the heart of the rift
   lvl({
-    name: 'Rift Heart', hint: 'The last rift. Rings, glass, thorns and a shade, all together.', h: 24,
+    name: 'Rift Heart', hint: 'The last rift. Rings, ice, spikes and a shade, all together.', h: 24,
     par: [4, 18],
     enemies: [{ x: 22, y: 6, orbit: 2.5, period: 4 }],
     rows: draw(30, 24, r => {
