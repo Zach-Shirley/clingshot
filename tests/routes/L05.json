@@ -1,0 +1,37 @@
+{
+ "level": 5,
+ "name": "Thorn Garden",
+ "minWin": 3,
+ "minAll": 5,
+ "suggest": [
+  4,
+  9
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.7996554429844025,
+   "power": 0.42
+  },
+  {
+   "wait": 0,
+   "angle": 5.410520681182417,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 2.8797932657906418,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 5.148721293383268,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.78
+  }
+ ]
+}

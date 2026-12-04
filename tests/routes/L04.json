@@ -1,0 +1,37 @@
+{
+ "level": 4,
+ "name": "Mind the Gap",
+ "minWin": 2,
+ "minAll": 5,
+ "suggest": [
+  3,
+  8
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 5.061454830783552,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 5.148721293383268,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 5.235987755982984,
+   "power": 0.9
+  }
+ ]
+}

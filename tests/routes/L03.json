@@ -1,0 +1,42 @@
+{
+ "level": 3,
+ "name": "Upside Down",
+ "minWin": 2,
+ "minAll": 6,
+ "suggest": [
+  3,
+  7
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 4.363323129985821,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 5.235987755982984,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.54
+  },
+  {
+   "wait": 0,
+   "angle": 4.886921905584119,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.66
+  },
+  {
+   "wait": 0,
+   "angle": 3.577924966588373,
+   "power": 1
+  }
+ ]
+}

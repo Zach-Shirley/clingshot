@@ -1,0 +1,42 @@
+{
+ "level": 9,
+ "name": "Ice Rink",
+ "minWin": 2,
+ "minAll": 6,
+ "suggest": [
+  3,
+  11
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 5.846852994180999,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.276056667386104,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.3
+  },
+  {
+   "wait": 0,
+   "angle": 4.712388980384686,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 1.134464013796314,
+   "power": 0.3
+  },
+  {
+   "wait": 0,
+   "angle": 4.974188368183835,
+   "power": 1
+  }
+ ]
+}

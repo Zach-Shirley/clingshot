@@ -1,0 +1,32 @@
+{
+ "level": 10,
+ "name": "First Ride",
+ "minWin": 2,
+ "minAll": 4,
+ "suggest": [
+  3,
+  8
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 5.061454830783552,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.66
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.66
+  },
+  {
+   "wait": 0,
+   "angle": 3.2288591161895073,
+   "power": 0.9
+  }
+ ]
+}

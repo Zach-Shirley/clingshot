@@ -1,0 +1,37 @@
+{
+ "level": 14,
+ "name": "Shades",
+ "minWin": 2,
+ "minAll": 5,
+ "suggest": [
+  3,
+  8
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 5.235987755982984,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 3.40339204138894,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.78
+  },
+  {
+   "wait": 0,
+   "angle": 5.235987755982984,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 0.3
+  }
+ ]
+}

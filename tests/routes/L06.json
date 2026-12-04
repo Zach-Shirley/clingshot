@@ -1,0 +1,52 @@
+{
+ "level": 6,
+ "name": "Needle Shaft",
+ "minWin": 4,
+ "minAll": 8,
+ "suggest": [
+  5,
+  11
+ ],
+ "path": [
+  {
+   "wait": 0,
+   "angle": 3.4906585039886564,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 3.2288591161895073,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.974188368183835,
+   "power": 0.9
+  },
+  {
+   "wait": 0,
+   "angle": 0,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.450589592585537,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 5.148721293383268,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 4.014257279586955,
+   "power": 1
+  },
+  {
+   "wait": 0,
+   "angle": 5.323254218582701,
+   "power": 0.66
+  }
+ ]
+}

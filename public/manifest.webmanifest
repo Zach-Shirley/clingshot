@@ -1,0 +1,17 @@
+{
+  "name": "Clingshot",
+  "short_name": "Clingshot",
+  "description": "Drag, fling, stick. Help Kibo climb the Ember Spire.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0309",
+  "theme_color": "#0a0309",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
