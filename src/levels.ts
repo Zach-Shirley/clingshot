@@ -287,33 +287,19 @@ export const LEVELS: LevelDef[] = [
       '####^^^^^^^^^^##^^^^^^^######',
     ],
   }),
-  // 13 ─ glass lift
+  // 13 ─ the lift is the only stone in the ice shaft: hop on, ride up, jump over the ice wall
   lvl({
-    name: 'Ice Lift', hint: 'Ice lifts will not hold you. Land on top and ride.', h: 20,
-    par: [5, 26],
-    movers: [{ x: 12, y: 10, w: 4, h: 1, dx: 0, dy: 7, period: 5, slick: true }],
-    rows: [
-      '...~~~~~~~~~~~~~~~~~~~~~~~~~~~',
-      '',
-      '',
-      '...........................G',
-      '........................######',
-      '......................~',
-      '.............*........~',
-      '......................~',
-      '........~.............~',
-      '........~.............~',
-      '........~.............~',
-      '........~.............~',
-      '........~..........*..~',
-      '........~.............~',
-      '........~.............~',
-      '........~.............~',
-      '......*.~',
-      '........~',
-      '........~',
-      '.S..^^^^^^^^^^^^^^^^^^^^^.....',
-    ],
+    name: 'Ice Shaft', hint: 'You cannot climb ice. Hop onto the stone lift and ride it up.',
+    par: [3, 16],
+    movers: [{ x: 8, y: 4, w: 5, h: 1, dx: 0, dy: 10, period: 6 }],
+    rows: draw(30, 16, r => {
+      r(0, 0, 1, 12, '~');   // left wall is ice up high: no climbing out that way
+      r(7, 15, 13, 1, '^');  // spikes under the lift
+      r(16, 3, 1, 12, '~');  // ice wall: only the lift gets you over it
+      r(20, 5, 10, 11, '#'); // stone tower with the gate on top
+      r(2, 15, 1, 1, 'S'); r(26, 4, 1, 1, 'G');
+      r(4, 11, 1, 1, '*'); r(10, 3, 1, 1, '*'); r(18, 9, 1, 1, '*');
+    }),
   }),
   // 14 ─ shades
   lvl({

@@ -25,7 +25,7 @@ Keyboard: **← →** aim, **↑ ↓** power, **Space** launch, **R** restart, *
 |---|---|---|
 | The Lower Steps | 1–6 | launching, walls, ceilings, pits, spikes |
 | The Ice Halls | 7–9 | ice: bounces, bank shots, sliding |
-| The Clockworks | 10–13 | moving platforms, lifts, ice lifts |
+| The Clockworks | 10–13 | moving platforms, lifts, an ice shaft |
 | The Shade Gardens | 14–16 | shades that patrol and orbit |
 | The Crown | 17–20 | everything at once |
 
