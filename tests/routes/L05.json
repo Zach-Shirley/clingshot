@@ -1,8 +1,9 @@
 {
  "level": 5,
- "name": "Thorn Garden",
+ "name": "Spike Garden",
  "minWin": 3,
- "minAll": 5,
+ "minAll": 4,
+ "winTime": 1.741666666666663,
  "suggest": [
   4,
   9
@@ -10,23 +11,18 @@
  "path": [
   {
    "wait": 0,
-   "angle": 4.7996554429844025,
-   "power": 0.42
-  },
-  {
-   "wait": 0,
-   "angle": 5.410520681182417,
+   "angle": 5.235987755982984,
    "power": 1
   },
   {
    "wait": 0,
-   "angle": 2.8797932657906418,
-   "power": 1
+   "angle": 0,
+   "power": 0.9
   },
   {
    "wait": 0,
-   "angle": 5.148721293383268,
-   "power": 1
+   "angle": 0,
+   "power": 0.3
   },
   {
    "wait": 0,

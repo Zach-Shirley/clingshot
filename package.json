@@ -8,7 +8,9 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "solve": "vite-node scripts/solve.ts"
+    "solve": "vite-node scripts/solve.ts",
+    "robust": "vite-node scripts/robust.ts",
+    "robust:follow": "vite-node scripts/robust-follow.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

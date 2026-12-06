@@ -51,6 +51,8 @@ The art is an original ukiyo-e and ink-wash style, all drawn in code: washi-pape
 - TypeScript, Vite and the 2D canvas. No runtime dependencies.
 - A small deterministic physics engine (`src/engine.ts`): a circle against tiles, sticky and slick contacts, warp rings, moving platforms and patrols on a fixed 120 Hz step.
 - Every level is checked by a solver (`tests/solver.ts`). It searches launches through the real game physics and saves a route that collects every glint and reaches the gate. `npm test` replays each saved route, so every level is proven beatable. `npm run solve -- 7` re-solves level 7 (tall levels use `scripts/solve-waypoints.ts`, which chains searches through waypoints), and `python scripts/pars.py` sets every par from the solver results.
+- Beatable is not the same as fair, so there is also a human check (`tests/robust.ts`). It only counts a launch if sloppy retries also land in the same place: aim off by 5°, power off by 8%, and release 0.15 s early or late on moving levels. `npm run robust -- 13` checks the gate and every glint and saves the forgiving launch count to `tests/routes/forgiving.json`. `pars.py` uses that count, so par never needs perfect shots. For the big levels, `npm run robust:follow -- 20` walks the saved route hop by hop.
+- In `npm run dev`, every level is unlocked for play-testing. The built game unlocks them in order.
 - The music and sound effects are synthesised in code with Web Audio: one theme for each world, with no audio files.
 
 ```

@@ -111,9 +111,9 @@ export const LEVELS: LevelDef[] = [
     rows: [
       ...rep('.........#.........#', 7),
       '',
-      '.........*.........*',
+      '.........*....*....*',
       '..............#',
-      '..............*',
+      '',
       '',
       '',
       '',
@@ -165,7 +165,7 @@ export const LEVELS: LevelDef[] = [
   // 8 ─ bank shots
   lvl({
     name: 'Bank Shot', hint: 'Use the ice to ricochet into the pocket.',
-    par: [3, 14],
+    par: [6, 22],
     rows: [
       '..............~~~~~~~~~~~~~~~~',
       '.............................~',
@@ -188,7 +188,7 @@ export const LEVELS: LevelDef[] = [
   // 9 ─ sliding on glass
   lvl({
     name: 'Ice Rink', hint: 'Icy floors slide. A gentle launch goes a long way.',
-    par: [3, 16],
+    par: [5, 21],
     rows: [
       '............#',
       '............#',
@@ -298,7 +298,7 @@ export const LEVELS: LevelDef[] = [
       r(16, 3, 1, 12, '~');  // ice wall: only the lift gets you over it
       r(20, 5, 10, 11, '#'); // stone tower with the gate on top
       r(2, 15, 1, 1, 'S'); r(26, 4, 1, 1, 'G');
-      r(4, 11, 1, 1, '*'); r(10, 3, 1, 1, '*'); r(18, 9, 1, 1, '*');
+      r(4, 11, 1, 1, '*'); r(10, 3, 1, 1, '*'); r(17, 2, 1, 1, '*');
     }),
   }),
   // 14 ─ shades
@@ -352,7 +352,7 @@ export const LEVELS: LevelDef[] = [
   // 16 ─ orbiters
   lvl({
     name: 'Orbit', hint: 'Shades circle the gate. Slip in between them.',
-    par: [3, 13],
+    par: [3, 12],
     enemies: [
       { x: 15.5, y: 6.5, orbit: 3, period: 4.5 },
       { x: 15.5, y: 6.5, orbit: 3, period: 4.5, phase: 0.5 },
@@ -369,10 +369,10 @@ export const LEVELS: LevelDef[] = [
       '',
       '',
       '.....*',
-      '',
+      '..........*',
       '.............#####.......*',
       '.....................#####',
-      '..........*',
+      '',
       '.S',
       '####^^^^^^^^^^^^^^^^^^^^^^^^^^',
     ],
@@ -492,17 +492,17 @@ export const LEVELS: LevelDef[] = [
   // 23 ─ momentum carries through
   lvl({
     name: 'Keep Your Speed', hint: 'Dive in fast and you come out fast. Use it to clear the spikes.',
-    par: [4, 15],
+    par: [6, 20],
     rows: draw(30, 16, r => {
       r(4, 15, 22, 1, '^'); r(4, 0, 22, 1, 'v');
       r(1, 15, 1, 1, 'S'); r(7, 12, 1, 1, '1'); r(3, 3, 1, 1, '2'); r(28, 14, 1, 1, 'G');
-      r(14, 6, 1, 1, '*'); r(22, 9, 1, 1, '*'); r(1, 8, 1, 1, '*');
+      r(24, 11, 1, 1, '*'); r(22, 9, 1, 1, '*'); r(1, 8, 1, 1, '*');
     }),
   }),
   // 24 ─ two pairs
   lvl({
     name: 'Two Pairs', hint: 'Teal rings go together, and so do violet ones.',
-    par: [3, 13],
+    par: [4, 15],
     rows: draw(30, 16, r => {
       r(10, 0, 1, 16, '#'); r(20, 0, 1, 16, '#');
       r(2, 15, 1, 1, 'S'); r(6, 8, 1, 1, '1'); r(13, 12, 1, 1, '2'); r(17, 6, 1, 1, '3'); r(24, 10, 1, 1, '4'); r(27, 14, 1, 1, 'G');
@@ -512,7 +512,7 @@ export const LEVELS: LevelDef[] = [
   // 25 ─ glass and rings
   lvl({
     name: 'Frozen Rift', hint: 'Bank off the ice to line up with the ring.',
-    par: [3, 12],
+    par: [4, 15],
     rows: draw(30, 16, r => {
       r(0, 15, 4, 1, '#'); r(4, 15, 26, 1, '~'); r(0, 0, 30, 1, '~'); r(14, 4, 1, 11, '~');
       r(20, 7, 10, 1, '#'); r(20, 7, 1, 9, '#');
@@ -534,7 +534,7 @@ export const LEVELS: LevelDef[] = [
   // 27 ─ a shade guards the exit
   lvl({
     name: 'Shade Warp', hint: 'A shade drifts past the exit ring. Wait for it to pass.',
-    par: [2, 10],
+    par: [3, 12],
     enemies: [{ x: 22, y: 1, dy: 10, period: 3 }],
     rows: draw(30, 16, r => {
       r(15, 0, 1, 16, '#'); r(16, 15, 10, 1, '^');
@@ -545,7 +545,7 @@ export const LEVELS: LevelDef[] = [
   // 28 ─ ring loops
   lvl({
     name: 'Loop de Loop', hint: 'Out of one ring and straight into the next.',
-    par: [2, 10],
+    par: [3, 12],
     rows: draw(30, 16, r => {
       r(10, 0, 1, 16, '#'); r(20, 0, 1, 16, '#'); r(11, 15, 9, 1, '^');
       r(2, 15, 1, 1, 'S'); r(5, 12, 1, 1, '1'); r(15, 2, 1, 1, '2'); r(15, 8, 1, 1, '3'); r(25, 3, 1, 1, '4'); r(25, 14, 1, 1, 'G');
@@ -555,7 +555,7 @@ export const LEVELS: LevelDef[] = [
   // 29 ─ thorny corridors
   lvl({
     name: 'Spike Maze', hint: 'Three floors, two ring pairs, lots of spikes.',
-    par: [4, 16],
+    par: [5, 19],
     rows: draw(30, 16, r => {
       r(4, 10, 26, 1, '#'); r(4, 9, 11, 1, '^');
       r(0, 5, 24, 1, '#'); r(0, 6, 11, 1, 'v');
@@ -566,13 +566,13 @@ export const LEVELS: LevelDef[] = [
   // 30 ─ the heart of the rift
   lvl({
     name: 'Rift Heart', hint: 'The last rift. Rings, ice, spikes and a shade, all together.', h: 24,
-    par: [4, 18],
+    par: [8, 31],
     enemies: [{ x: 22, y: 6, orbit: 2.5, period: 4 }],
     rows: draw(30, 24, r => {
       r(5, 23, 25, 1, '^'); r(9, 16, 1, 7, '~');
       r(17, 12, 6, 1, '#'); r(23, 4, 7, 1, '~'); r(8, 0, 10, 1, 'v');
       r(2, 23, 1, 1, 'S'); r(6, 18, 1, 1, '1'); r(20, 9, 1, 1, '2'); r(26, 16, 1, 1, '3'); r(4, 3, 1, 1, '4'); r(26, 2, 1, 1, 'G');
-      r(3, 13, 1, 1, '*'); r(20, 15, 1, 1, '*'); r(14, 3, 1, 1, '*');
+      r(3, 13, 1, 1, '*'); r(20, 11, 1, 1, '*'); r(14, 3, 1, 1, '*');
     }),
   }),
 ];

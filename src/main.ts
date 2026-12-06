@@ -138,7 +138,10 @@ const CHAPTERS = [[0, 'The Lower Steps'], [6, 'The Ice Halls'], [9, 'The Clockwo
 const RIFT_OPENS = 16; // world-1 clears that open the Rift, so one tough level never blocks the new world
 const worldOf = (i: number) => Math.max(0, WORLDS.findIndex(w => i >= w.start && i < w.start + w.count));
 const clearedIn = (w: number) => { let n = 0; for (let i = WORLDS[w].start; i < WORLDS[w].start + WORLDS[w].count; i++) if (save.best[i]) n++; return n; };
+// Local dev builds open every level for play-testing; production unlocks them in order.
+const DEV_UNLOCK = import.meta.env.DEV;
 function isUnlocked(i: number) {
+  if (DEV_UNLOCK) return true;
   if (i === 0 || save.best[i] || save.best[i - 1]) return true;
   const w = worldOf(i);
   return w > 0 && i === WORLDS[w].start && clearedIn(w - 1) >= RIFT_OPENS;
